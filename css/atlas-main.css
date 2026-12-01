@@ -861,6 +861,33 @@ body.focus-active #hover-tooltip[data-context="preview"] {
 .controls-content {
   position: relative;
 }
+.atlas-support-card {
+  margin: 14px 12px 16px;
+  padding: 12px 14px;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.78);
+  color: #475569;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.atlas-support-title {
+  color: #1f2937;
+  font-size: 13px;
+  font-weight: 700;
+}
+.atlas-support-card p {
+  margin: 5px 0 8px;
+}
+.atlas-support-card a {
+  color: #1d4ed8;
+  font-weight: 700;
+  text-decoration: none;
+}
+.atlas-support-card a:hover,
+.atlas-support-card a:focus-visible {
+  text-decoration: underline;
+}
 .analysis-mode {
   display: flex;
   gap: 8px;
