@@ -224,7 +224,7 @@ out.push('# 2020→2026 U.S. Senate shift-scale breakers');
 out.push('');
 out.push('These are the areas where the NCSBE-reported 2026 U.S. Senate R−D margin moved **25.00 points or more** from the 2020 U.S. Senate margin. That is the ceiling of the atlas shift legend’s “Extreme — 25+ pts” bucket. Election margins use candidate surnames: Cunningham/Tillis in 2020 and Cooper/Whatley in 2026. The shift itself uses partisan notation, so `D+26.26` means the margin moved 26.26 points toward the Democratic candidate. Other-party votes remain in each margin’s denominator. County margins use the difference between the candidate shares displayed by the frontend, and shifts use the same rounded-margin comparison pipeline as the atlas.');
 out.push('');
-out.push('The 2026 figures use the NCSBE county-canvass precinct posting from November 13, 2026, 7:05:40 p.m. ET, accepted by the State Board at the November 24 statewide canvass. The U.S. Senate result is certified.');
+out.push('The 2026 figures use the NCSBE precinct-results export posted November 30, 2026. Its candidate totals match the November 24 certified contest abstract. District figures remain geographic allocations of those votes; the precinct-sorted file was not yet available.');
 out.push('');
 out.push('The report covers counties; congressional districts under the 2022, 2024, and 2026 line sets; and State House and State Senate districts under the 2022 and 2024 line sets.');
 out.push('');

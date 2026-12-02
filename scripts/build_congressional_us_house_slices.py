@@ -64,7 +64,7 @@ def build(year: int, source: Path, output_dir: Path) -> None:
         "scope": "congressional",
         "contest_type": "us_house",
         "meta": {
-            "source": "ncsbe_precinct_sort_direct_district_sum",
+            "source": "ncsbe_precinct_results_direct_district_sum",
             "office": "US HOUSE OF REPRESENTATIVES",
             "district_lines_year": year,
             "district_lines_label": f"{year} lines",
