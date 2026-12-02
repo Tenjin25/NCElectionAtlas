@@ -4,6 +4,11 @@
 
 ## December 2026
 
+### Incoming Senate Leadership Labels (December 2, 2026)
+
+- Identified Todd Johnson as the Republican caucus's President Pro Tem nominee and Sydney Batch as the continuing Democratic minority leader in the 2026 State Senate summary. The full Senate still elects its president pro tempore in January.
+- Kept the 2022 and 2024 Phil Berger labels historical and advanced the shared cache token to `2026-12-02-senate-leaders-v1`.
+
 ### Certified-Total Results Refresh (December 2, 2026)
 
 - Replaced the November 13 precinct-results snapshot with NCSBE's November 30 export. The U.S. Senate, Supreme Court Seat 1, and Court of Appeals Seats 1–3 candidate totals now match the November 24 certified contest abstract.

@@ -1551,6 +1551,21 @@ test.describe('North Carolina Election Atlas regression checks', () => {
     expect(source).not.toContain('legislativeMinimizedContextOverride');
   });
 
+  test('2026 State Senate labels its incoming leaders without changing historical labels', async ({ page }) => {
+    const labels = await page.evaluate(() => ({
+      current: legislativeLeaderCandidateOverrides('state_senate', 2026),
+      historical: legislativeLeaderCandidateOverrides('state_senate', 2024)
+    }));
+    expect(labels.current).toEqual({
+      demCandidate: 'Minority Leader Sydney Batch',
+      repCandidate: 'President Pro Tem nominee Todd Johnson'
+    });
+    expect(labels.historical).toEqual({
+      demCandidate: 'Senate Democrats',
+      repCandidate: 'Phil Berger'
+    });
+  });
+
   test('story snapshot exports include selected layout variant in filename', async ({ page }) => {
     await page.evaluate(() => {
       const png1x1 = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADElEQVR4nGNgYGAAAAAEAAGjChXjAAAAAElFTkSuQmCC';
