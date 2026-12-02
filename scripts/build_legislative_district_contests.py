@@ -94,6 +94,7 @@ def _build_payload_from_aggregates(
     district_totals: dict[str, dict[str, int]],
     district_dem_candidates: dict[str, dict[str, int]],
     district_rep_candidates: dict[str, dict[str, int]],
+    district_other_candidates: dict[str, dict[tuple[str, str], int]],
     *,
     year: int,
     scope: str,
@@ -143,6 +144,17 @@ def _build_payload_from_aggregates(
             party="rep",
         )
 
+        other_candidates = district_other_candidates.get(district, {})
+        other_winner = max(other_candidates, key=lambda key: (other_candidates[key], key), default=None)
+        other_winner_votes = other_candidates.get(other_winner, 0) if other_winner else 0
+        # Compare individual candidates: the Other bucket can contain several parties.
+        leading_major_votes = max(
+            max(district_dem_candidates.get(district, {}).values(), default=0),
+            max(district_rep_candidates.get(district, {}).values(), default=0),
+        )
+        if other_winner and other_winner_votes > leading_major_votes:
+            winner = "OTHER"
+
         results[district] = {
             "dem_votes": dem,
             "rep_votes": rep,
@@ -155,6 +167,15 @@ def _build_payload_from_aggregates(
             "winner": winner,
             "competitiveness": {"color": calculate_competitiveness(margin_pct)},
         }
+        if winner == "OTHER":
+            results[district].update({
+                "winner_candidate": other_winner[0],
+                "winner_party": other_winner[1],
+                "winner_votes": other_winner_votes,
+                "winner_margin_votes": other_winner_votes - leading_major_votes,
+                "winner_margin_pct": round((other_winner_votes - leading_major_votes) / total_votes * 100, 2),
+                "competitiveness": {"color": "#9ca3af"},
+            })
 
     district_count = len(results)
     payload = {
@@ -207,8 +228,10 @@ def main() -> None:
     senate_totals: dict[str, dict[str, int]] = {}
     house_dem_cands: dict[str, dict[str, int]] = {}
     house_rep_cands: dict[str, dict[str, int]] = {}
+    house_other_cands: dict[str, dict[tuple[str, str], int]] = {}
     senate_dem_cands: dict[str, dict[str, int]] = {}
     senate_rep_cands: dict[str, dict[str, int]] = {}
+    senate_other_cands: dict[str, dict[tuple[str, str], int]] = {}
 
     with args.results_csv.open("r", encoding="utf-8-sig", newline="") as f:
         reader = csv.DictReader(f)
@@ -244,6 +267,10 @@ def main() -> None:
                     elif group == "rep_votes":
                         rmap = house_rep_cands.setdefault(house_district, {})
                         rmap[candidate] = int(rmap.get(candidate, 0) + votes)
+                    else:
+                        omap = house_other_cands.setdefault(house_district, {})
+                        key = (candidate, str(row.get("party") or "").strip().upper())
+                        omap[key] = int(omap.get(key, 0) + votes)
 
             if senate_district:
                 s = senate_totals.setdefault(senate_district, {"dem_votes": 0, "rep_votes": 0, "other_votes": 0})
@@ -255,6 +282,10 @@ def main() -> None:
                     elif group == "rep_votes":
                         rmap = senate_rep_cands.setdefault(senate_district, {})
                         rmap[candidate] = int(rmap.get(candidate, 0) + votes)
+                    else:
+                        omap = senate_other_cands.setdefault(senate_district, {})
+                        key = (candidate, str(row.get("party") or "").strip().upper())
+                        omap[key] = int(omap.get(key, 0) + votes)
 
     args.district_contests_dir.mkdir(parents=True, exist_ok=True)
 
@@ -262,6 +293,7 @@ def main() -> None:
         house_totals,
         house_dem_cands,
         house_rep_cands,
+        house_other_cands,
         year=int(args.year),
         scope="state_house",
         contest_type="state_house",
@@ -271,6 +303,7 @@ def main() -> None:
         senate_totals,
         senate_dem_cands,
         senate_rep_cands,
+        senate_other_cands,
         year=int(args.year),
         scope="state_senate",
         contest_type="state_senate",

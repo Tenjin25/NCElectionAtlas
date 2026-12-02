@@ -4,6 +4,12 @@
 
 ## December 2026
 
+### HD-51 Unaffiliated Winner (December 2, 2026)
+
+- Corrected the 2026 NC House District 51 result to show April Montgomery (Unaffiliated) defeating Charles M. Taylor by 413 votes, or 1.50 percentage points. The previous display incorrectly inferred a Republican winner from the Republican–Democratic margin.
+- Updated the legislative district builder to compare individual candidates in the Other bucket. The map now uses neutral gray for an unaffiliated winner, and the hover card, district details, vote counter, and trend line report the actual winner.
+- Added a regression test for HD-51 and advanced the shared asset and data cache token to `2026-12-02-unaffiliated-house-v1`.
+
 ### Incoming Senate Leadership Labels (December 2, 2026)
 
 - Identified Todd Johnson as the Republican caucus's President Pro Tem nominee and Sydney Batch as the continuing Democratic minority leader in the 2026 State Senate summary. The full Senate still elects its president pro tempore in January.
