@@ -1,10 +1,26 @@
 # Change history
 
+**Last updated:** December 2, 2026
+
+## December 2026
+
+### Certified-Total Results Refresh (December 2, 2026)
+
+- Replaced the November 13 precinct-results snapshot with NCSBE's November 30 export. The U.S. Senate, Supreme Court Seat 1, and Court of Appeals Seats 1–3 candidate totals now match the November 24 certified contest abstract.
+- Rebuilt the seven-column OpenElections CSV with 155,700 rows, 100 counties, 2,842 county-precinct pairs, all 1,380 contests, and 94,613,298 ballot selections.
+- Republished the five statewide contests and their district slices on all supported line sets, plus direct 2026 U.S. House, NC House, and NC Senate results. All 35 statewide district slices conserve Democratic, Republican, and other votes exactly.
+- Rebuilt all eight DRA block CSVs and the U.S. Senate shift-scale report. The Senate controls are Cooper `2,480,649`, Whatley `1,648,867`, Bray `56,085`, and Dublin `36,713`.
+- Corrected the U.S. House source label to identify the regular precinct-results export. The precinct-sorted file was not yet available; geographic allocations remain estimates even though statewide candidate totals match the certified abstract.
+- Advanced the shared asset and data cache token to `2026-12-02-certified-results-v1`.
+
 ## March–November 2026
 
-**Last updated:** November 24, 2026
-
 The September 21 frontend precision work was later restored and refined by the September 30 update below.
+
+### 2026 Congressional Vote Conservation (November 26, 2026)
+
+- Reconciled CD-1 and CD-3 in the 2026 congressional U.S. Senate slice so their combined party totals equal the 2024-line slice, preserving statewide votes and identical results in all 12 unchanged districts.
+- Added a permanent core regression test for statewide party-vote conservation, unchanged-district identity, and the combined CD-1/CD-3 totals.
 
 ### Statewide Canvass Refresh (November 24, 2026)
 
