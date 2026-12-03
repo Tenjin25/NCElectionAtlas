@@ -4,6 +4,11 @@
 
 ## December 2026
 
+### HD-51 Focus Panel Labels (December 2, 2026)
+
+- Showed April Montgomery's full name in the selected district's Winner and Other vote labels, while retaining the UNA affiliation. Updated the browser legend regression for the added unaffiliated row and added a focused panel test.
+- Advanced the shared cache token to `2026-12-02-unaffiliated-house-panel-v3`.
+
 ### HD-51 Unaffiliated Flip (December 2, 2026)
 
 - Marked HD-51 as a Republican-to-unaffiliated flip from 2024 to 2026. Flips and Winners modes now give unaffiliated or other winners a distinct purple color and legend entry, and the district hover card names the transition.

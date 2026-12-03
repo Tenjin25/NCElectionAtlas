@@ -607,7 +607,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <!-- Load the full UI weight range so labels, section kickers, and display text keep their intended hierarchy. -->
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap&v=2026-08-25-typography-tooltip-v2" rel="stylesheet">
-    <link href="./css/atlas-main.css?v=2026-12-02-unaffiliated-house-flip-v2" rel="stylesheet">
+    <link href="./css/atlas-main.css?v=2026-12-02-unaffiliated-house-panel-v3" rel="stylesheet">
 <style id="selected-panel-type-scale">
   #focus-card .focus-pill-value { font-size: 16.5px; }
   .desktop-statewide-kicker,
@@ -1907,21 +1907,21 @@ document.addEventListener('DOMContentLoaded', function() {
       </div>
     </div>
 
-    <script src="./js/atlas-classification.js?v=2026-12-02-unaffiliated-house-flip-v2"></script>
-    <script src="./js/atlas-comparison.js?v=2026-12-02-unaffiliated-house-flip-v2"></script>
-    <script src="./js/atlas-custom-region.js?v=2026-12-02-unaffiliated-house-flip-v2"></script>
-    <script src="./js/atlas-core.js?v=2026-12-02-unaffiliated-house-flip-v2"></script>
-    <script src="./js/atlas-data.js?v=2026-12-02-unaffiliated-house-flip-v2"></script>
-    <script src="./js/atlas-display.js?v=2026-12-02-unaffiliated-house-flip-v2"></script>
-    <script src="./js/atlas-election.js?v=2026-12-02-unaffiliated-house-flip-v2"></script>
-    <script src="./js/atlas-legend.js?v=2026-12-02-unaffiliated-house-flip-v2"></script>
-    <script src="./js/atlas-manifest.js?v=2026-12-02-unaffiliated-house-flip-v2"></script>
-    <script src="./js/atlas-modeling.js?v=2026-12-02-unaffiliated-house-flip-v2"></script>
-    <script src="./js/atlas-provenance.js?v=2026-12-02-unaffiliated-house-flip-v2"></script>
-    <script src="./js/atlas-regions.js?v=2026-12-02-unaffiliated-house-flip-v2"></script>
-    <script src="./js/atlas-trends.js?v=2026-12-02-unaffiliated-house-flip-v2"></script>
-    <script src="./js/atlas-turnout.js?v=2026-12-02-unaffiliated-house-flip-v2"></script>
-    <script src="./js/atlas-url-state.js?v=2026-12-02-unaffiliated-house-flip-v2"></script>
+    <script src="./js/atlas-classification.js?v=2026-12-02-unaffiliated-house-panel-v3"></script>
+    <script src="./js/atlas-comparison.js?v=2026-12-02-unaffiliated-house-panel-v3"></script>
+    <script src="./js/atlas-custom-region.js?v=2026-12-02-unaffiliated-house-panel-v3"></script>
+    <script src="./js/atlas-core.js?v=2026-12-02-unaffiliated-house-panel-v3"></script>
+    <script src="./js/atlas-data.js?v=2026-12-02-unaffiliated-house-panel-v3"></script>
+    <script src="./js/atlas-display.js?v=2026-12-02-unaffiliated-house-panel-v3"></script>
+    <script src="./js/atlas-election.js?v=2026-12-02-unaffiliated-house-panel-v3"></script>
+    <script src="./js/atlas-legend.js?v=2026-12-02-unaffiliated-house-panel-v3"></script>
+    <script src="./js/atlas-manifest.js?v=2026-12-02-unaffiliated-house-panel-v3"></script>
+    <script src="./js/atlas-modeling.js?v=2026-12-02-unaffiliated-house-panel-v3"></script>
+    <script src="./js/atlas-provenance.js?v=2026-12-02-unaffiliated-house-panel-v3"></script>
+    <script src="./js/atlas-regions.js?v=2026-12-02-unaffiliated-house-panel-v3"></script>
+    <script src="./js/atlas-trends.js?v=2026-12-02-unaffiliated-house-panel-v3"></script>
+    <script src="./js/atlas-turnout.js?v=2026-12-02-unaffiliated-house-panel-v3"></script>
+    <script src="./js/atlas-url-state.js?v=2026-12-02-unaffiliated-house-panel-v3"></script>
     <script>
     // --- CONFIG ---
     const ATLAS_CREATOR_SIGNATURE = Object.freeze({
@@ -1954,8 +1954,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Cache destroyer token for static data requests.
     // Bump this value when you want browsers/CDNs to fetch fresh files immediately.
-    const DATA_CACHE_BUSTER = '2026-12-02-unaffiliated-house-flip-v2';
-    const APP_BUILD_ID = '2026-12-02-unaffiliated-house-flip-v2';
+    const DATA_CACHE_BUSTER = '2026-12-02-unaffiliated-house-panel-v3';
+    const APP_BUILD_ID = '2026-12-02-unaffiliated-house-panel-v3';
 
     function withCacheBuster(path) {
       return window.AtlasData.withCacheBuster(path, DATA_CACHE_BUSTER);
@@ -6343,8 +6343,11 @@ document.addEventListener('DOMContentLoaded', function() {
         repLabelEl.classList.toggle('candidate', repText !== 'Rep');
       }
       if (otherLabelEl) {
-        otherLabelEl.textContent = 'Other';
-        otherLabelEl.classList.remove('candidate');
+        const otherCandidate = meta?.winner === 'OTHER' && meta?.otherWinnerSoleCandidate
+          ? formatVoteCounterCandidateLabel(meta.winnerCandidate, meta.winnerParty === 'UNA' ? 'UNA' : (meta.winnerParty || 'Other'), 'Other')
+          : 'Other';
+        otherLabelEl.textContent = otherCandidate;
+        otherLabelEl.classList.toggle('candidate', otherCandidate !== 'Other');
       }
 
       queueVoteBreakdownLayoutMeasure();
@@ -14660,12 +14663,12 @@ document.addEventListener('DOMContentLoaded', function() {
         ? formatVoteCounterWinnerLabel(resolvedCandidates.repCandidate, 'R', 'Republican')
         : (winnerParty === 'dem'
           ? formatVoteCounterWinnerLabel(resolvedCandidates.demCandidate, 'D', 'Democratic')
-          : (otherWinner ? `${shortCandidateLabel(meta.winnerCandidate, 'Unaffiliated')} (Unaffiliated)` : 'Tie'));
+          : (otherWinner ? formatVoteCounterWinnerLabel(meta.winnerCandidate, meta.winnerParty === 'UNA' ? 'UNA' : (meta.winnerParty || 'Other'), 'Other') : 'Tie'));
       const winnerTitle = winnerParty === 'rep'
         ? formatVoteCounterCandidateLabel(resolvedCandidates.repCandidate, 'R', 'Republican')
         : (winnerParty === 'dem'
           ? formatVoteCounterCandidateLabel(resolvedCandidates.demCandidate, 'D', 'Democratic')
-          : (otherWinner ? `${meta.winnerCandidate} (Unaffiliated)` : 'Tie'));
+          : (otherWinner ? `${fullCandidateLabel(meta.winnerCandidate, 'Other candidate')} (${meta.winnerParty === 'UNA' ? 'Unaffiliated' : (meta.winnerParty || 'Other')})` : 'Tie'));
       const leadLabel = isCountyContext
         ? leadCountyMarginPctLabel(r, d, total)
         : focusLeadMarginLabel(r, d, total);
@@ -19765,7 +19768,7 @@ document.addEventListener('DOMContentLoaded', function() {
         repVotes,
         otherVotes,
         { demCandidate, repCandidate },
-        { kind: 'district', scope, districtNum: Number(districtNum), contestType, year: Number(year), winner: row.winner, winnerCandidate: row.winner_candidate, winnerMarginVotes: row.winner_margin_votes, winnerMarginPct: row.winner_margin_pct }
+        { kind: 'district', scope, districtNum: Number(districtNum), contestType, year: Number(year), winner: row.winner, winnerCandidate: row.winner_candidate, winnerParty: row.winner_party, winnerMarginVotes: row.winner_margin_votes, winnerMarginPct: row.winner_margin_pct, otherWinnerSoleCandidate: Number(row.winner_votes) === otherVotes }
       );
 
       const signedMarginPct = signedDistrictMarginPctForDisplay(
@@ -23370,7 +23373,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     demVotes,
                     repVotes,
                     otherVotes,
-                    { kind: 'district', scope: 'state_house', districtNum: Number(districtNum), contestType, year: Number(year), winner: row.winner, winnerCandidate: row.winner_candidate, winnerMarginVotes: row.winner_margin_votes, winnerMarginPct: row.winner_margin_pct },
+                    { kind: 'district', scope: 'state_house', districtNum: Number(districtNum), contestType, year: Number(year), winner: row.winner, winnerCandidate: row.winner_candidate, winnerParty: row.winner_party, winnerMarginVotes: row.winner_margin_votes, winnerMarginPct: row.winner_margin_pct, otherWinnerSoleCandidate: Number(row.winner_votes) === otherVotes },
                     { demCandidate: row.dem_candidate || '', repCandidate: row.rep_candidate || '' }
                   );
                 }).catch(() => {});

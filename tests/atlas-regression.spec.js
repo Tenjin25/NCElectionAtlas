@@ -252,8 +252,8 @@ test('map legends use named category rows for every visualization mode', async (
 
   const expectedRows = {
     margins: 15,
-    winners: 3,
-    flips: 3,
+    winners: 4,
+    flips: 4,
     shift: 15,
     comparison: 15,
     demographics: 18,
@@ -276,6 +276,8 @@ test('map legends use named category rows for every visualization mode', async (
     expect(result.count, mode).toBe(count);
     expect(result.labels.every(Boolean), mode).toBeTruthy();
     expect(result.ranges.every(Boolean), mode).toBeTruthy();
+    if (mode === 'winners') expect(result.labels).toContain('Unaffiliated / other win');
+    if (mode === 'flips') expect(result.labels).toContain('Flip to unaffiliated / other');
     if (mode === 'shift' || mode === 'comparison') {
       expect(result.scrollable, `${mode} expands into a scrollable category list`).toBeTruthy();
     }
@@ -1549,6 +1551,31 @@ test.describe('North Carolina Election Atlas regression checks', () => {
     });
     const source = fs.readFileSync(path.join(repoRoot, 'index.html'), 'utf8');
     expect(source).not.toContain('legislativeMinimizedContextOverride');
+  });
+
+  test('HD-51 focus panel names its unaffiliated candidate', async ({ page }) => {
+    const row = JSON.parse(fs.readFileSync(
+      path.join(repoRoot, 'data/district_contests_2024_lines/state_house_state_house_2026.json'), 'utf8'
+    )).general.results['51'];
+    await page.evaluate((result) => {
+      pinVoteCounterState(
+        'Selected: State House District 51',
+        '2026 State House',
+        result.dem_votes,
+        result.rep_votes,
+        result.other_votes,
+        {
+          kind: 'district', scope: 'state_house', districtNum: 51, contestType: 'state_house', year: 2026,
+          winner: result.winner, winnerCandidate: result.winner_candidate, winnerParty: result.winner_party,
+          winnerMarginVotes: result.winner_margin_votes, winnerMarginPct: result.winner_margin_pct,
+          otherWinnerSoleCandidate: result.winner_votes === result.other_votes
+        },
+        { demCandidate: result.dem_candidate, repCandidate: result.rep_candidate }
+      );
+    }, row);
+    await expect(page.locator('#focus-winner')).toHaveText('April Montgomery (UNA)');
+    await expect(page.locator('#other-label')).toHaveText('April Montgomery (UNA)');
+    await expect(page.locator('#focus-margin')).toHaveText('Montgomery +1.50%');
   });
 
   test('2026 State Senate labels its incoming leaders without changing historical labels', async ({ page }) => {
