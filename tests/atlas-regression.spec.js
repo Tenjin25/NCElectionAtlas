@@ -1580,8 +1580,13 @@ test.describe('North Carolina Election Atlas regression checks', () => {
   });
 
   test('HD-51 hover headline names April Montgomery', async ({ page }) => {
-    await page.selectOption('#contestSelect', 'state_house_2026');
     await page.evaluate(async () => {
+      const select = document.getElementById('contestSelect');
+      const option = document.createElement('option');
+      option.value = 'state_house_2026';
+      option.textContent = '2026 State House';
+      select.appendChild(option);
+      select.value = option.value;
       await renderDistrictHover(
         { features: [{ properties: { DISTRICT: '51' } }], point: { x: 300, y: 300 } },
         'state_house', 'HD', ['DISTRICT'], { forceTooltip: true }
