@@ -8,6 +8,7 @@
 
 - Showed April Montgomery's full name in the selected district's Winner and Other vote labels, while retaining the UNA affiliation. Updated the browser legend regression for the added unaffiliated row and added a focused panel test.
 - Advanced the shared cache token to `2026-12-02-unaffiliated-house-panel-v3`.
+- Matched the compact lead line to other races (`Montgomery +1.50%`) and put `April Montgomery (Unaffiliated)` in the hover headline. Added a browser check for the hover text and advanced the cache token to `2026-12-02-unaffiliated-hover-v4`.
 
 ### HD-51 Unaffiliated Flip (December 2, 2026)
 

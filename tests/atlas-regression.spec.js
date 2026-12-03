@@ -1576,6 +1576,18 @@ test.describe('North Carolina Election Atlas regression checks', () => {
     await expect(page.locator('#focus-winner')).toHaveText('April Montgomery (UNA)');
     await expect(page.locator('#other-label')).toHaveText('April Montgomery (UNA)');
     await expect(page.locator('#focus-margin')).toHaveText('Montgomery +1.50%');
+    await expect(page.locator('#vote-lead')).toHaveText('Montgomery +1.50%');
+  });
+
+  test('HD-51 hover headline names April Montgomery', async ({ page }) => {
+    await page.selectOption('#contestSelect', 'state_house_2026');
+    await page.evaluate(async () => {
+      await renderDistrictHover(
+        { features: [{ properties: { DISTRICT: '51' } }], point: { x: 300, y: 300 } },
+        'state_house', 'HD', ['DISTRICT'], { forceTooltip: true }
+      );
+    });
+    await expect(page.locator('#hover-tooltip .vhr-winner-name')).toHaveText('April Montgomery (Unaffiliated) +1.50%');
   });
 
   test('2026 State Senate labels its incoming leaders without changing historical labels', async ({ page }) => {
