@@ -63,12 +63,26 @@
     return { flipped: from !== 'T' && to !== 'T' && from !== to, from, to };
   }
 
+  function winnerFlipInfo(previousWinner, currentWinner) {
+    const normalize = (winner) => {
+      const value = String(winner || '').trim().toUpperCase();
+      if (value === 'REP' || value === 'R') return 'R';
+      if (value === 'DEM' || value === 'D') return 'D';
+      if (value === 'OTHER' || value === 'O' || value === 'UNA') return 'O';
+      return 'T';
+    };
+    const from = normalize(previousWinner);
+    const to = normalize(currentWinner);
+    return { flipped: from !== 'T' && to !== 'T' && from !== to, from, to };
+  }
+
   return {
     finalizeVoteSet,
     shiftVotesBySwingPct,
     quantile,
     parseContestValue,
     winnerFromSignedMarginPct,
-    flipInfo
+    flipInfo,
+    winnerFlipInfo
   };
 }));

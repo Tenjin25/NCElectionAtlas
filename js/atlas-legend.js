@@ -81,6 +81,7 @@
     const tiers = [
       { label: 'Democratic win', range: 'D leads', value: 'D', party: 'dem' },
       { label: 'Republican win', range: 'R leads', value: 'R', party: 'rep' },
+      { label: 'Unaffiliated / other win', range: 'Other leads', value: 'O', party: 'tie' },
       { label: 'Tie or no data', range: 'Even / missing', value: 'T', party: 'tie' }
     ];
     return `${buildColorblindLegendNote(options)}${buildTierList(tiers, tier => colorForWinner(tier.value))}`;
@@ -91,6 +92,7 @@
     const tiers = [
       { label: 'Flip to Democratic', range: 'R → D', value: 'D', party: 'dem' },
       { label: 'Flip to Republican', range: 'D → R', value: 'R', party: 'rep' },
+      { label: 'Flip to unaffiliated / other', range: 'R/D → Other', value: 'O', party: 'tie' },
       { label: 'No flip or no prior', range: 'Unchanged / missing', value: 'T', party: 'tie' }
     ];
     return `${buildColorblindLegendNote(options)}${buildTierList(tiers, tier => colorForFlip(tier.value))}`;

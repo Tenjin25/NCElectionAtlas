@@ -41,3 +41,17 @@ test('parses contest values and identifies party flips', () => {
     { flipped: false, from: 'T', to: 'R' }
   );
 });
+
+test('identifies a Republican to unaffiliated district flip from recorded winners', () => {
+  const previous = require('../data/district_contests_2024_lines/state_house_state_house_2024.json').general.results['51'];
+  const current = require('../data/district_contests_2024_lines/state_house_state_house_2026.json').general.results['51'];
+  assert.deepEqual(
+    AtlasElection.winnerFlipInfo(previous.winner, current.winner),
+    { flipped: true, from: 'R', to: 'O' }
+  );
+  assert.deepEqual(
+    AtlasElection.winnerFlipInfo('OTHER', 'OTHER'),
+    { flipped: false, from: 'O', to: 'O' }
+  );
+  assert.equal(AtlasElection.winnerFlipInfo(null, 'OTHER').flipped, false);
+});

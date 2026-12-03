@@ -4,6 +4,11 @@
 
 ## December 2026
 
+### HD-51 Unaffiliated Flip (December 2, 2026)
+
+- Marked HD-51 as a Republican-to-unaffiliated flip from 2024 to 2026. Flips and Winners modes now give unaffiliated or other winners a distinct purple color and legend entry, and the district hover card names the transition.
+- Added outcome-based flip tests and advanced the shared cache token to `2026-12-02-unaffiliated-house-flip-v2`.
+
 ### HD-51 Unaffiliated Winner (December 2, 2026)
 
 - Corrected the 2026 NC House District 51 result to show April Montgomery (Unaffiliated) defeating Charles M. Taylor by 413 votes, or 1.50 percentage points. The previous display incorrectly inferred a Republican winner from the Republican–Democratic margin.

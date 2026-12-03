@@ -24,12 +24,17 @@ function rowCount(html) {
 
 test('builds the established category count for every legend mode', () => {
   assert.equal(rowCount(AtlasLegend.buildMarginsLegendHTML(options())), 15);
-  assert.equal(rowCount(AtlasLegend.buildWinnersLegendHTML(options())), 3);
-  assert.equal(rowCount(AtlasLegend.buildFlipsLegendHTML(options())), 3);
+  assert.equal(rowCount(AtlasLegend.buildWinnersLegendHTML(options())), 4);
+  assert.equal(rowCount(AtlasLegend.buildFlipsLegendHTML(options())), 4);
   assert.equal(rowCount(AtlasLegend.buildShiftLegendHTML(options())), 15);
   assert.equal(rowCount(AtlasLegend.buildComparisonLegendHTML(options())), 15);
   assert.equal(rowCount(AtlasLegend.buildDemographicsLegendHTML(options())), 18);
   assert.equal(rowCount(AtlasLegend.buildPopulationChangeLegendHTML(options())), 14);
+});
+
+test('labels unaffiliated and other winners and flips distinctly', () => {
+  assert.match(AtlasLegend.buildWinnersLegendHTML(options()), /Unaffiliated \/ other win/);
+  assert.match(AtlasLegend.buildFlipsLegendHTML(options()), /R\/D → Other/);
 });
 
 test('keeps shift and comparison semantics distinct', () => {

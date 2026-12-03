@@ -607,7 +607,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <!-- Load the full UI weight range so labels, section kickers, and display text keep their intended hierarchy. -->
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap&v=2026-08-25-typography-tooltip-v2" rel="stylesheet">
-    <link href="./css/atlas-main.css?v=2026-12-02-unaffiliated-house-v1" rel="stylesheet">
+    <link href="./css/atlas-main.css?v=2026-12-02-unaffiliated-house-flip-v2" rel="stylesheet">
 <style id="selected-panel-type-scale">
   #focus-card .focus-pill-value { font-size: 16.5px; }
   .desktop-statewide-kicker,
@@ -1907,21 +1907,21 @@ document.addEventListener('DOMContentLoaded', function() {
       </div>
     </div>
 
-    <script src="./js/atlas-classification.js?v=2026-12-02-unaffiliated-house-v1"></script>
-    <script src="./js/atlas-comparison.js?v=2026-12-02-unaffiliated-house-v1"></script>
-    <script src="./js/atlas-custom-region.js?v=2026-12-02-unaffiliated-house-v1"></script>
-    <script src="./js/atlas-core.js?v=2026-12-02-unaffiliated-house-v1"></script>
-    <script src="./js/atlas-data.js?v=2026-12-02-unaffiliated-house-v1"></script>
-    <script src="./js/atlas-display.js?v=2026-12-02-unaffiliated-house-v1"></script>
-    <script src="./js/atlas-election.js?v=2026-12-02-unaffiliated-house-v1"></script>
-    <script src="./js/atlas-legend.js?v=2026-12-02-unaffiliated-house-v1"></script>
-    <script src="./js/atlas-manifest.js?v=2026-12-02-unaffiliated-house-v1"></script>
-    <script src="./js/atlas-modeling.js?v=2026-12-02-unaffiliated-house-v1"></script>
-    <script src="./js/atlas-provenance.js?v=2026-12-02-unaffiliated-house-v1"></script>
-    <script src="./js/atlas-regions.js?v=2026-12-02-unaffiliated-house-v1"></script>
-    <script src="./js/atlas-trends.js?v=2026-12-02-unaffiliated-house-v1"></script>
-    <script src="./js/atlas-turnout.js?v=2026-12-02-unaffiliated-house-v1"></script>
-    <script src="./js/atlas-url-state.js?v=2026-12-02-unaffiliated-house-v1"></script>
+    <script src="./js/atlas-classification.js?v=2026-12-02-unaffiliated-house-flip-v2"></script>
+    <script src="./js/atlas-comparison.js?v=2026-12-02-unaffiliated-house-flip-v2"></script>
+    <script src="./js/atlas-custom-region.js?v=2026-12-02-unaffiliated-house-flip-v2"></script>
+    <script src="./js/atlas-core.js?v=2026-12-02-unaffiliated-house-flip-v2"></script>
+    <script src="./js/atlas-data.js?v=2026-12-02-unaffiliated-house-flip-v2"></script>
+    <script src="./js/atlas-display.js?v=2026-12-02-unaffiliated-house-flip-v2"></script>
+    <script src="./js/atlas-election.js?v=2026-12-02-unaffiliated-house-flip-v2"></script>
+    <script src="./js/atlas-legend.js?v=2026-12-02-unaffiliated-house-flip-v2"></script>
+    <script src="./js/atlas-manifest.js?v=2026-12-02-unaffiliated-house-flip-v2"></script>
+    <script src="./js/atlas-modeling.js?v=2026-12-02-unaffiliated-house-flip-v2"></script>
+    <script src="./js/atlas-provenance.js?v=2026-12-02-unaffiliated-house-flip-v2"></script>
+    <script src="./js/atlas-regions.js?v=2026-12-02-unaffiliated-house-flip-v2"></script>
+    <script src="./js/atlas-trends.js?v=2026-12-02-unaffiliated-house-flip-v2"></script>
+    <script src="./js/atlas-turnout.js?v=2026-12-02-unaffiliated-house-flip-v2"></script>
+    <script src="./js/atlas-url-state.js?v=2026-12-02-unaffiliated-house-flip-v2"></script>
     <script>
     // --- CONFIG ---
     const ATLAS_CREATOR_SIGNATURE = Object.freeze({
@@ -1954,8 +1954,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Cache destroyer token for static data requests.
     // Bump this value when you want browsers/CDNs to fetch fresh files immediately.
-    const DATA_CACHE_BUSTER = '2026-12-02-unaffiliated-house-v1';
-    const APP_BUILD_ID = '2026-12-02-unaffiliated-house-v1';
+    const DATA_CACHE_BUSTER = '2026-12-02-unaffiliated-house-flip-v2';
+    const APP_BUILD_ID = '2026-12-02-unaffiliated-house-flip-v2';
 
     function withCacheBuster(path) {
       return window.AtlasData.withCacheBuster(path, DATA_CACHE_BUSTER);
@@ -14533,7 +14533,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (header) header.textContent = 'Winners';
         if (subtitle) subtitle.textContent = 'Each geography is shaded by the party currently ahead in the selected contest.';
         if (badge) badge.textContent = colorblind ? 'Winners · CB' : 'Winners';
-        if (footer) footer.textContent = 'Gray indicates a tie or missing data.';
+        if (footer) footer.textContent = 'Purple marks unaffiliated or other winners; gray indicates a tie or missing data.';
         content.innerHTML = buildWinnersLegendHTML();
       } else if (mode === 'flips') {
         if (header) header.textContent = 'Flips';
@@ -19778,6 +19778,7 @@ document.addEventListener('DOMContentLoaded', function() {
       );
       let prevSignedForFlip = null;
       let prevYearForFlip = null;
+      let prevWinnerForFlip = null;
       try {
         const prevCached = await ensurePrevDistrictCache(scope, contestType, Number(year));
         prevYearForFlip = prevCached?.prevYear || null;
@@ -19786,6 +19787,7 @@ document.addEventListener('DOMContentLoaded', function() {
           const prevRow = prevResults[String(districtNum)] || prevResults[String(Number(districtNum))] || null;
           if (prevRow) {
             const prevCanonicalRow = await getCountyEquivalentDistrictResultRow(scope, districtNum, contestType, prevYearForFlip, prevRow);
+            prevWinnerForFlip = prevCanonicalRow.winner || null;
             const prevDemVotes = Number(prevCanonicalRow.dem_votes || 0);
             const prevRepVotes = Number(prevCanonicalRow.rep_votes || 0);
             const prevOtherVotes = Number(prevCanonicalRow.other_votes || 0);
@@ -19807,6 +19809,7 @@ document.addEventListener('DOMContentLoaded', function() {
         : (scope === 'state_senate' ? 'State Senate' : 'State House');
       const districtTitle = formattedDistrictLabel;
       const otherWinner = row.winner === 'OTHER';
+      const otherFlip = otherWinner ? window.AtlasElection.winnerFlipInfo(prevWinnerForFlip, row.winner) : null;
       const otherCandidate = (row.winner_candidate || '').toString().trim();
       const otherPartyLabel = row.winner_party === 'UNA' ? 'Unaffiliated' : (row.winner_party || 'Other');
       const winnerName = otherWinner ? shortCandidateLabel(otherCandidate, otherPartyLabel) : signedMarginPct > 0
@@ -19839,6 +19842,7 @@ document.addEventListener('DOMContentLoaded', function() {
         prevSignedMarginPct: prevSignedForFlip,
         currentSignedMarginPct: otherWinner ? NaN : signedMarginPct,
         flipYearLabel: prevYearForFlip,
+        flipLineText: otherFlip?.flipped ? `Flipped ${otherFlip.from}→${otherPartyLabel}${prevYearForFlip ? ` since ${prevYearForFlip}` : ''}` : '',
         districtType: subtitleByScope,
         showWinnerLine: !(currentVizMode === 'demographics' && _demoHTML),
         shiftLineText: Number.isFinite(shiftDelta) ? formatShiftLabel(shiftDelta) : '',
@@ -21761,6 +21765,7 @@ document.addEventListener('DOMContentLoaded', function() {
       prevSignedMarginPct,
       currentSignedMarginPct,
       flipYearLabel,
+      flipLineText,
       districtType,
       showWinnerLine,
       shiftLineText,
@@ -21829,12 +21834,12 @@ document.addEventListener('DOMContentLoaded', function() {
       const flipMeta = (Number.isFinite(prevSigned) && Number.isFinite(curSigned))
         ? flipInfo(prevSigned, curSigned)
         : null;
-      const flipToneClass = (flipMeta && flipMeta.flipped)
+      const flipToneClass = flipLineText ? 'other' : (flipMeta && flipMeta.flipped)
         ? (flipMeta.to === 'R' ? 'rep' : (flipMeta.to === 'D' ? 'dem' : 'tie'))
         : 'tie';
-      const flipLabel = (flipMeta && flipMeta.flipped)
+      const flipLabel = flipLineText || ((flipMeta && flipMeta.flipped)
         ? `Flipped ${flipMeta.from === 'R' ? 'R→D' : 'D→R'}${flipYearLabel ? ` since ${String(flipYearLabel)}` : ''}`
-        : '';
+        : '');
       const flipLine = flipLabel ? `<div class="vhr-flip ${flipToneClass}">${escapeHtml(flipLabel)}</div>` : '';
       const shiftTone = String(shiftToneClass || '').toLowerCase();
       const shiftToneSafe = shiftTone === 'rep' ? 'rep' : (shiftTone === 'dem' ? 'dem' : 'tie');
@@ -25834,17 +25839,19 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function colorForWinnerMode(winner) {
-      // winner: 'R' | 'D' | 'T'
+      // winner: 'R' | 'D' | 'O' | 'T'
       const cb = isColorblindModeActive();
       if (winner === 'R') return cb ? '#d65300' : '#dc2626';
       if (winner === 'D') return cb ? '#0072b2' : '#2563eb';
+      if (winner === 'O') return '#7c3aed';
       return '#9ca3af';
     }
 
     function colorForFlipMode(toWinner) {
-      // toWinner: 'R' | 'D' | 'T'
+      // toWinner: 'R' | 'D' | 'O' | 'T'
       if (toWinner === 'R') return isColorblindModeActive() ? '#d65300' : '#dc2626';
       if (toWinner === 'D') return isColorblindModeActive() ? '#0072b2' : '#2563eb';
+      if (toWinner === 'O') return '#7c3aed';
       return '#e2e8f0';
     }
 
@@ -28506,7 +28513,15 @@ document.addEventListener('DOMContentLoaded', function() {
                 demoRow?.multiracial_vap_pct ?? demoRow?.multiracial_pct ?? demoRow?.Multiracial
               );
             } else if (winnerRaw === 'OTHER') {
-              color = '#9ca3af';
+              if (mode === 'flips') {
+                const prevRow = prevResults ? (prevResults[String(districtId)] || prevResults[String(districtNum)] || null) : null;
+                const transition = window.AtlasElection.winnerFlipInfo(prevRow?.winner, row.winner);
+                color = colorForFlipMode(transition.flipped ? 'O' : 'T');
+              } else if (mode === 'winners') {
+                color = colorForWinnerMode('O');
+              } else {
+                color = '#9ca3af';
+              }
             } else if (mode === 'flips') {
               let prevRow = prevResults ? (prevResults[String(districtId)] || prevResults[String(Number(districtId))] || null) : null;
               if (prevRow) prevRow = await getCountyEquivalentDistrictResultRow(districtScope, districtId, contestType, prevYear, prevRow);
