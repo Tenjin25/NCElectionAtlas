@@ -4,6 +4,12 @@
 
 ## December 2026
 
+### HD-51 Candidate Row (December 2, 2026)
+
+- Corrected the hover card's 13,992-vote row to show `April Montgomery (Unaffiliated)`. The candidate label formatter had mistaken the party name in parentheses for a nickname. The top-right vote bar now labels Montgomery's 50.75% share and explicitly identifies the absent Democratic candidate.
+- Kept the hover winner line in the same compact format as other races: `Montgomery +1.50%`.
+- Added browser assertions for those labels and advanced the shared cache token to `2026-12-02-unaffiliated-row-v5`.
+
 ### HD-51 Focus Panel Labels (December 2, 2026)
 
 - Showed April Montgomery's full name in the selected district's Winner and Other vote labels, while retaining the UNA affiliation. Updated the browser legend regression for the added unaffiliated row and added a focused panel test.

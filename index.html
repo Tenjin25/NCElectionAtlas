@@ -607,7 +607,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <!-- Load the full UI weight range so labels, section kickers, and display text keep their intended hierarchy. -->
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap&v=2026-08-25-typography-tooltip-v2" rel="stylesheet">
-    <link href="./css/atlas-main.css?v=2026-12-02-unaffiliated-hover-v4" rel="stylesheet">
+    <link href="./css/atlas-main.css?v=2026-12-02-unaffiliated-row-v5" rel="stylesheet">
 <style id="selected-panel-type-scale">
   #focus-card .focus-pill-value { font-size: 16.5px; }
   .desktop-statewide-kicker,
@@ -1907,21 +1907,21 @@ document.addEventListener('DOMContentLoaded', function() {
       </div>
     </div>
 
-    <script src="./js/atlas-classification.js?v=2026-12-02-unaffiliated-hover-v4"></script>
-    <script src="./js/atlas-comparison.js?v=2026-12-02-unaffiliated-hover-v4"></script>
-    <script src="./js/atlas-custom-region.js?v=2026-12-02-unaffiliated-hover-v4"></script>
-    <script src="./js/atlas-core.js?v=2026-12-02-unaffiliated-hover-v4"></script>
-    <script src="./js/atlas-data.js?v=2026-12-02-unaffiliated-hover-v4"></script>
-    <script src="./js/atlas-display.js?v=2026-12-02-unaffiliated-hover-v4"></script>
-    <script src="./js/atlas-election.js?v=2026-12-02-unaffiliated-hover-v4"></script>
-    <script src="./js/atlas-legend.js?v=2026-12-02-unaffiliated-hover-v4"></script>
-    <script src="./js/atlas-manifest.js?v=2026-12-02-unaffiliated-hover-v4"></script>
-    <script src="./js/atlas-modeling.js?v=2026-12-02-unaffiliated-hover-v4"></script>
-    <script src="./js/atlas-provenance.js?v=2026-12-02-unaffiliated-hover-v4"></script>
-    <script src="./js/atlas-regions.js?v=2026-12-02-unaffiliated-hover-v4"></script>
-    <script src="./js/atlas-trends.js?v=2026-12-02-unaffiliated-hover-v4"></script>
-    <script src="./js/atlas-turnout.js?v=2026-12-02-unaffiliated-hover-v4"></script>
-    <script src="./js/atlas-url-state.js?v=2026-12-02-unaffiliated-hover-v4"></script>
+    <script src="./js/atlas-classification.js?v=2026-12-02-unaffiliated-row-v5"></script>
+    <script src="./js/atlas-comparison.js?v=2026-12-02-unaffiliated-row-v5"></script>
+    <script src="./js/atlas-custom-region.js?v=2026-12-02-unaffiliated-row-v5"></script>
+    <script src="./js/atlas-core.js?v=2026-12-02-unaffiliated-row-v5"></script>
+    <script src="./js/atlas-data.js?v=2026-12-02-unaffiliated-row-v5"></script>
+    <script src="./js/atlas-display.js?v=2026-12-02-unaffiliated-row-v5"></script>
+    <script src="./js/atlas-election.js?v=2026-12-02-unaffiliated-row-v5"></script>
+    <script src="./js/atlas-legend.js?v=2026-12-02-unaffiliated-row-v5"></script>
+    <script src="./js/atlas-manifest.js?v=2026-12-02-unaffiliated-row-v5"></script>
+    <script src="./js/atlas-modeling.js?v=2026-12-02-unaffiliated-row-v5"></script>
+    <script src="./js/atlas-provenance.js?v=2026-12-02-unaffiliated-row-v5"></script>
+    <script src="./js/atlas-regions.js?v=2026-12-02-unaffiliated-row-v5"></script>
+    <script src="./js/atlas-trends.js?v=2026-12-02-unaffiliated-row-v5"></script>
+    <script src="./js/atlas-turnout.js?v=2026-12-02-unaffiliated-row-v5"></script>
+    <script src="./js/atlas-url-state.js?v=2026-12-02-unaffiliated-row-v5"></script>
     <script>
     // --- CONFIG ---
     const ATLAS_CREATOR_SIGNATURE = Object.freeze({
@@ -1954,8 +1954,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Cache destroyer token for static data requests.
     // Bump this value when you want browsers/CDNs to fetch fresh files immediately.
-    const DATA_CACHE_BUSTER = '2026-12-02-unaffiliated-hover-v4';
-    const APP_BUILD_ID = '2026-12-02-unaffiliated-hover-v4';
+    const DATA_CACHE_BUSTER = '2026-12-02-unaffiliated-row-v5';
+    const APP_BUILD_ID = '2026-12-02-unaffiliated-row-v5';
 
     function withCacheBuster(path) {
       return window.AtlasData.withCacheBuster(path, DATA_CACHE_BUSTER);
@@ -14697,7 +14697,10 @@ document.addEventListener('DOMContentLoaded', function() {
       barDemLabelEl.textContent = isCountyContext
         ? `${shortCandidateLabel(resolvedCandidates.demCandidate, 'Dem')} ${formatPctForCountyCloseRace(demPct, marginPct)}%`
         : formatFocusBarLabel(resolvedCandidates.demCandidate, demPct, 'Dem', marginPct);
-      barMidLabelEl.textContent = '50%';
+      if (otherWinner && d === 0) barDemLabelEl.textContent = 'No Democratic Candidate 0.00%';
+      barMidLabelEl.textContent = otherWinner
+        ? `${shortCandidateLabel(meta.winnerCandidate, 'Other')} ${formatPctForCloseRace(otherPct, Number(meta.winnerMarginPct || 0))}%`
+        : '50%';
       barRepLabelEl.textContent = isCountyContext
         ? `${shortCandidateLabel(resolvedCandidates.repCandidate, 'Rep')} ${formatPctForCountyCloseRace(repPct, marginPct)}%`
         : formatFocusBarLabel(resolvedCandidates.repCandidate, repPct, 'Rep', marginPct);
@@ -19831,7 +19834,8 @@ document.addEventListener('DOMContentLoaded', function() {
         subtitle: currentVizMode === 'demographics' && _demoHTML ? 'Demographics' : subtitleByScope,
         demName: demCandidate,
         repName: repCandidate,
-        otherName: otherWinner && Number(row.winner_votes) === otherVotes ? `${otherCandidate} (${otherPartyLabel})` : 'Other',
+        otherName: otherWinner && Number(row.winner_votes) === otherVotes ? otherCandidate : 'Other',
+        otherPartyLabel: otherWinner && Number(row.winner_votes) === otherVotes ? otherPartyLabel : '',
         demVotes,
         repVotes,
         otherVotes,
@@ -19839,7 +19843,7 @@ document.addEventListener('DOMContentLoaded', function() {
         winnerName,
         winnerParty,
         marginPct: otherWinner ? Number(row.winner_margin_pct) : Math.abs(signedMarginPct),
-        winnerLineText: otherWinner ? `${otherCandidate} (${otherPartyLabel}) +${Number(row.winner_margin_pct).toFixed(2)}%` : (marginCall?.text || ''),
+        winnerLineText: otherWinner ? `${winnerName} +${Number(row.winner_margin_pct).toFixed(2)}%` : (marginCall?.text || ''),
         winnerRawLeadText: otherWinner ? `${Number(row.winner_margin_votes).toLocaleString()} votes` : '',
         marginPrecision: isLincolnCountyEquivalentHouseDistrict(scope, districtNum) ? 'county' : 'default',
         prevSignedMarginPct: prevSignedForFlip,
@@ -21756,6 +21760,7 @@ document.addEventListener('DOMContentLoaded', function() {
       demName,
       repName,
       otherName,
+      otherPartyLabel,
       demVotes,
       repVotes,
       otherVotes,
@@ -21806,12 +21811,13 @@ document.addEventListener('DOMContentLoaded', function() {
       const demLabel = normalizeCandidateLabel(demName, 'Democratic');
       const repLabel = normalizeCandidateLabel(repName, 'Republican');
       const otherLabel = normalizeCandidateLabel(otherName, 'Other');
+      const otherDisplayLabel = otherPartyLabel ? `${otherLabel} (${otherPartyLabel})` : otherLabel;
 
       const candidateRows = [
         { partyClass: 'rep', label: repLabel, votes: rVotes, pct: repPct },
         { partyClass: 'dem', label: demLabel, votes: dVotes, pct: demPct }
       ];
-      if (oVotes > 0) candidateRows.push({ partyClass: 'other', label: otherLabel, votes: oVotes, pct: otherPct });
+      if (oVotes > 0) candidateRows.push({ partyClass: 'other', label: otherDisplayLabel, votes: oVotes, pct: otherPct });
       candidateRows.sort((a, b) => (Number(b.votes || 0) - Number(a.votes || 0)));
       candidateRows.forEach(row => {
         rows.push(`<div class="vhr-row ${row.partyClass}"><span class="vhr-dot"></span><span class="vhr-name">${escapeHtml(row.label)}</span><span class="vhr-votes">${escapeHtml(formatVotehubVotes(row.votes))}</span><span class="vhr-pct">${escapeHtml(pctFormatter(row.pct))}%</span></div>`);

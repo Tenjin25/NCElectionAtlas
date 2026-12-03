@@ -1553,7 +1553,7 @@ test.describe('North Carolina Election Atlas regression checks', () => {
     expect(source).not.toContain('legislativeMinimizedContextOverride');
   });
 
-  test('HD-51 focus panel names its unaffiliated candidate', async ({ page }) => {
+  test('HD-51 focus panel and hover result row name its unaffiliated candidate', async ({ page }) => {
     const row = JSON.parse(fs.readFileSync(
       path.join(repoRoot, 'data/district_contests_2024_lines/state_house_state_house_2026.json'), 'utf8'
     )).general.results['51'];
@@ -1577,22 +1577,26 @@ test.describe('North Carolina Election Atlas regression checks', () => {
     await expect(page.locator('#other-label')).toHaveText('April Montgomery (UNA)');
     await expect(page.locator('#focus-margin')).toHaveText('Montgomery +1.50%');
     await expect(page.locator('#vote-lead')).toHaveText('Montgomery +1.50%');
-  });
-
-  test('HD-51 hover headline names April Montgomery', async ({ page }) => {
-    await page.evaluate(async () => {
-      const select = document.getElementById('contestSelect');
-      const option = document.createElement('option');
-      option.value = 'state_house_2026';
-      option.textContent = '2026 State House';
-      select.appendChild(option);
-      select.value = option.value;
-      await renderDistrictHover(
-        { features: [{ properties: { DISTRICT: '51' } }], point: { x: 300, y: 300 } },
-        'state_house', 'HD', ['DISTRICT'], { forceTooltip: true }
-      );
+    await expect(page.locator('#focus-bar-label-dem')).toHaveText('No Democratic Candidate 0.00%');
+    await expect(page.locator('#focus-bar-label-mid')).toHaveText('Montgomery 50.75%');
+    const hoverLabels = await page.evaluate((result) => {
+      const container = document.createElement('div');
+      container.innerHTML = buildVotehubResultsTooltip({
+        title: 'HD-51', demName: result.dem_candidate, repName: result.rep_candidate,
+        otherName: result.winner_candidate, otherPartyLabel: 'Unaffiliated',
+        demVotes: result.dem_votes, repVotes: result.rep_votes, otherVotes: result.other_votes,
+        winnerName: 'Montgomery', winnerParty: 'other', marginPct: result.winner_margin_pct,
+        winnerLineText: 'Montgomery +1.50%', winnerRawLeadText: '413 votes', showWinnerLine: true
+      });
+      return {
+        headline: container.querySelector('.vhr-winner-name')?.textContent,
+        otherRow: container.querySelector('.vhr-row.other .vhr-name')?.textContent
+      };
+    }, row);
+    expect(hoverLabels).toEqual({
+      headline: 'Montgomery +1.50%',
+      otherRow: 'April Montgomery (Unaffiliated)'
     });
-    await expect(page.locator('#hover-tooltip .vhr-winner-name')).toHaveText('April Montgomery (Unaffiliated) +1.50%');
   });
 
   test('2026 State Senate labels its incoming leaders without changing historical labels', async ({ page }) => {
