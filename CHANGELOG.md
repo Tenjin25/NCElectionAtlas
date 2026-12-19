@@ -8,6 +8,7 @@
 
 - Kept U.S. Senate history on the selected seat's six-year election cycle. A 2026 selection now compares with 2020, 2014, 2008, and 2002; a 2022 selection compares with 2016, 2010, and 2004.
 - Applied the seat filter to statewide, region, county, precinct, and district trend views, including sidebar history. Added a regression test and advanced the shared cache token to `2026-12-02-senate-seat-timeline-v1`.
+- Confirmed that the statewide 2008 U.S. Senate result is marked as a Republican-to-Democratic flip from 2002, and documented the seat-cycle behavior in the README.
 
 ### HD-51 Candidate Row (December 2, 2026)
 

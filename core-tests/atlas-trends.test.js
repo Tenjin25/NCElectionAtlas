@@ -1,6 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const AtlasTrends = require('../js/atlas-trends.js');
+const AtlasElection = require('../js/atlas-election.js');
 
 const signedMargin = row => Number(row.margin);
 
@@ -28,6 +29,21 @@ test('U.S. Senate timeline follows the selected six-year seat cycle', () => {
     [2004, 2010, 2016, 2022]
   );
   assert.equal(AtlasTrends.filterElectionEntriesBySenateSeat(entries, 'president', 2026), entries);
+});
+
+test('2008 U.S. Senate is a Republican-to-Democratic flip of the 2002 seat', () => {
+  const files = require('../data/contests/manifest.json').files
+    .filter(entry => entry.contest_type === 'us_senate');
+  const seatYears = AtlasTrends.filterElectionEntriesBySenateSeat(files, 'us_senate', 2008)
+    .map(entry => entry.year);
+  assert.deepEqual(seatYears.slice(0, 2), [2002, 2008]);
+
+  const dole2002 = require('../data/contests/us_senate_2002.json').meta;
+  const hagan2008 = require('../data/contests/us_senate_2008.json').meta;
+  const signedMargin = row => (row.rep_total - row.dem_total) / row.total_votes * 100;
+  assert.deepEqual(AtlasElection.flipInfo(signedMargin(dole2002), signedMargin(hagan2008)), {
+    flipped: true, from: 'R', to: 'D'
+  });
 });
 
 test('analyzes long-run and recent partisan shifts', () => {
