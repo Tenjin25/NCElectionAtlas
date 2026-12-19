@@ -4,6 +4,11 @@
 
 ## December 2026
 
+### U.S. Senate Timeline Seat Cycles (December 2, 2026)
+
+- Kept U.S. Senate history on the selected seat's six-year election cycle. A 2026 selection now compares with 2020, 2014, 2008, and 2002; a 2022 selection compares with 2016, 2010, and 2004.
+- Applied the seat filter to statewide, region, county, precinct, and district trend views, including sidebar history. Added a regression test and advanced the shared cache token to `2026-12-02-senate-seat-timeline-v1`.
+
 ### HD-51 Candidate Row (December 2, 2026)
 
 - Corrected the hover card's 13,992-vote row to show `April Montgomery (Unaffiliated)`. The candidate label formatter had mistaken the party name in parentheses for a nickname. The top-right vote bar now labels Montgomery's 50.75% share and explicitly identifies the absent Democratic candidate.

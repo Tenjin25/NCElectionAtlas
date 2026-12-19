@@ -10,6 +10,16 @@
       .sort((a, b) => Number(a.year) - Number(b.year));
   }
 
+  function filterElectionEntriesBySenateSeat(entries, contestType, selectedYear) {
+    const list = Array.isArray(entries) ? entries : [];
+    const year = Number(selectedYear);
+    if (String(contestType || '').trim() !== 'us_senate' || !Number.isFinite(year)) return list;
+    return list.filter(entry => {
+      const electionYear = Number(entry?.year);
+      return Number.isFinite(electionYear) && (electionYear - year) % 6 === 0;
+    });
+  }
+
   function analyzeSeries(series, options = {}) {
     const signedMargin = typeof options.signedMargin === 'function'
       ? options.signedMargin
@@ -129,6 +139,7 @@
 
   return {
     normalizeSeries,
+    filterElectionEntriesBySenateSeat,
     analyzeSeries
   };
 }));

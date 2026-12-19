@@ -607,7 +607,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <!-- Load the full UI weight range so labels, section kickers, and display text keep their intended hierarchy. -->
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap&v=2026-08-25-typography-tooltip-v2" rel="stylesheet">
-    <link href="./css/atlas-main.css?v=2026-12-02-unaffiliated-row-v5" rel="stylesheet">
+    <link href="./css/atlas-main.css?v=2026-12-02-senate-seat-timeline-v1" rel="stylesheet">
 <style id="selected-panel-type-scale">
   #focus-card .focus-pill-value { font-size: 16.5px; }
   .desktop-statewide-kicker,
@@ -1907,21 +1907,21 @@ document.addEventListener('DOMContentLoaded', function() {
       </div>
     </div>
 
-    <script src="./js/atlas-classification.js?v=2026-12-02-unaffiliated-row-v5"></script>
-    <script src="./js/atlas-comparison.js?v=2026-12-02-unaffiliated-row-v5"></script>
-    <script src="./js/atlas-custom-region.js?v=2026-12-02-unaffiliated-row-v5"></script>
-    <script src="./js/atlas-core.js?v=2026-12-02-unaffiliated-row-v5"></script>
-    <script src="./js/atlas-data.js?v=2026-12-02-unaffiliated-row-v5"></script>
-    <script src="./js/atlas-display.js?v=2026-12-02-unaffiliated-row-v5"></script>
-    <script src="./js/atlas-election.js?v=2026-12-02-unaffiliated-row-v5"></script>
-    <script src="./js/atlas-legend.js?v=2026-12-02-unaffiliated-row-v5"></script>
-    <script src="./js/atlas-manifest.js?v=2026-12-02-unaffiliated-row-v5"></script>
-    <script src="./js/atlas-modeling.js?v=2026-12-02-unaffiliated-row-v5"></script>
-    <script src="./js/atlas-provenance.js?v=2026-12-02-unaffiliated-row-v5"></script>
-    <script src="./js/atlas-regions.js?v=2026-12-02-unaffiliated-row-v5"></script>
-    <script src="./js/atlas-trends.js?v=2026-12-02-unaffiliated-row-v5"></script>
-    <script src="./js/atlas-turnout.js?v=2026-12-02-unaffiliated-row-v5"></script>
-    <script src="./js/atlas-url-state.js?v=2026-12-02-unaffiliated-row-v5"></script>
+    <script src="./js/atlas-classification.js?v=2026-12-02-senate-seat-timeline-v1"></script>
+    <script src="./js/atlas-comparison.js?v=2026-12-02-senate-seat-timeline-v1"></script>
+    <script src="./js/atlas-custom-region.js?v=2026-12-02-senate-seat-timeline-v1"></script>
+    <script src="./js/atlas-core.js?v=2026-12-02-senate-seat-timeline-v1"></script>
+    <script src="./js/atlas-data.js?v=2026-12-02-senate-seat-timeline-v1"></script>
+    <script src="./js/atlas-display.js?v=2026-12-02-senate-seat-timeline-v1"></script>
+    <script src="./js/atlas-election.js?v=2026-12-02-senate-seat-timeline-v1"></script>
+    <script src="./js/atlas-legend.js?v=2026-12-02-senate-seat-timeline-v1"></script>
+    <script src="./js/atlas-manifest.js?v=2026-12-02-senate-seat-timeline-v1"></script>
+    <script src="./js/atlas-modeling.js?v=2026-12-02-senate-seat-timeline-v1"></script>
+    <script src="./js/atlas-provenance.js?v=2026-12-02-senate-seat-timeline-v1"></script>
+    <script src="./js/atlas-regions.js?v=2026-12-02-senate-seat-timeline-v1"></script>
+    <script src="./js/atlas-trends.js?v=2026-12-02-senate-seat-timeline-v1"></script>
+    <script src="./js/atlas-turnout.js?v=2026-12-02-senate-seat-timeline-v1"></script>
+    <script src="./js/atlas-url-state.js?v=2026-12-02-senate-seat-timeline-v1"></script>
     <script>
     // --- CONFIG ---
     const ATLAS_CREATOR_SIGNATURE = Object.freeze({
@@ -1954,8 +1954,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Cache destroyer token for static data requests.
     // Bump this value when you want browsers/CDNs to fetch fresh files immediately.
-    const DATA_CACHE_BUSTER = '2026-12-02-unaffiliated-row-v5';
-    const APP_BUILD_ID = '2026-12-02-unaffiliated-row-v5';
+    const DATA_CACHE_BUSTER = '2026-12-02-senate-seat-timeline-v1';
+    const APP_BUILD_ID = '2026-12-02-senate-seat-timeline-v1';
 
     function withCacheBuster(path) {
       return window.AtlasData.withCacheBuster(path, DATA_CACHE_BUSTER);
@@ -2283,8 +2283,8 @@ document.addEventListener('DOMContentLoaded', function() {
       return totals;
     }
 
-    async function getRegionTrendSeries(contestType, regionKey) {
-      const entries = getTrendManifestEntriesForContestType(contestType);
+    async function getRegionTrendSeries(contestType, regionKey, yearHint = NaN) {
+      const entries = getTrendManifestEntriesForContestType(contestType, yearHint);
 
       const out = [];
       const loaded = await mapWithConcurrency(entries, 4, async (e) => {
@@ -3011,8 +3011,10 @@ document.addEventListener('DOMContentLoaded', function() {
           });
         });
       }
+      // U.S. Senate has two alternating seats; follow the selected seat's cycle.
+      const trendEntries = window.AtlasTrends.filterElectionEntriesBySenateSeat(raw, ct, yearHint);
       const byYear = new Map();
-      raw.forEach(e => {
+      trendEntries.forEach(e => {
         const y = Number(e.year);
         if (!Number.isFinite(y)) return;
         const existing = byYear.get(y);
@@ -7146,8 +7148,8 @@ document.addEventListener('DOMContentLoaded', function() {
       try { updateMobileOverlayOffsets(); } catch (_) {}
     }
 
-    async function getStatewideTrendSeries(contestType) {
-      const entries = getTrendManifestEntriesForContestType(contestType);
+    async function getStatewideTrendSeries(contestType, yearHint = NaN) {
+      const entries = getTrendManifestEntriesForContestType(contestType, yearHint);
 
       const out = [];
       const loaded = await mapWithConcurrency(entries, 4, async (e) => {
@@ -7366,21 +7368,21 @@ document.addEventListener('DOMContentLoaded', function() {
         trendOptions.contestType = contestType;
         let censusContext = null;
         if (meta.kind === 'county' && meta.county) {
-          series = await getCountyTrendSeries(contestType, meta.county);
+          series = await getCountyTrendSeries(contestType, meta.county, year);
         } else if (meta.kind === 'region' && meta.regionKey) {
-          series = await getRegionTrendSeries(contestType, meta.regionKey);
+          series = await getRegionTrendSeries(contestType, meta.regionKey, year);
         } else if (meta.kind === 'district' && meta.scope && meta.districtNum !== undefined) {
-          series = await getDistrictTrendSeries(meta.scope, contestType, meta.districtNum);
+          series = await getDistrictTrendSeries(meta.scope, contestType, meta.districtNum, year);
         } else if (meta.kind === 'precinct' && meta.county) {
-          series = await getPrecinctTrendSeries(contestType, meta.precinctNorm || meta.precinct || '', meta.county || '');
+          series = await getPrecinctTrendSeries(contestType, meta.precinctNorm || meta.precinct || '', meta.county || '', year);
           if (!series || !series.length) {
-            series = await getCountyTrendSeries(contestType, meta.county);
+            series = await getCountyTrendSeries(contestType, meta.county, year);
             if (series && series.length) {
               trendOptions.fallbackBadge = 'Precinct history unavailable - showing county trend';
             }
           }
         } else {
-          series = await getStatewideTrendSeries(contestType);
+          series = await getStatewideTrendSeries(contestType, year);
         }
 
         if ((meta.kind === 'county' || meta.kind === 'precinct') && meta.county) {
@@ -15175,9 +15177,9 @@ document.addEventListener('DOMContentLoaded', function() {
       `;
     }
 
-    async function getDistrictTrendSeries(scope, contestType, districtNum) {
+    async function getDistrictTrendSeries(scope, contestType, districtNum, yearHint = NaN) {
       if (isLincolnCountyEquivalentHouseDistrict(scope, districtNum)) {
-        const countySeries = await getCountyTrendSeries(contestType, 'LINCOLN');
+        const countySeries = await getCountyTrendSeries(contestType, 'LINCOLN', yearHint);
         return (countySeries || []).map(item => {
           const demVotes = Number(item?.dem_votes || 0);
           const repVotes = Number(item?.rep_votes || 0);
@@ -15197,7 +15199,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
       }
 
-      const entries = getTrendManifestEntriesForContestType(contestType, NaN, { scope });
+      const entries = getTrendManifestEntriesForContestType(contestType, yearHint, { scope });
 
       const out = [];
       for (const e of entries) {
@@ -15242,15 +15244,17 @@ document.addEventListener('DOMContentLoaded', function() {
       return out;
     }
 
-    async function getCountyTrendSeries(contestType, countyName) {
+    async function getCountyTrendSeries(contestType, countyName, yearHint = NaN) {
       const familyKey = getJudicialSeatFamilyKey(contestType);
-      const cacheKey = `${familyKey || String(contestType || '').trim()}|${String(countyName || '').trim().toUpperCase()}`;
+      const senateSeatKey = contestType === 'us_senate' && Number.isFinite(Number(yearHint))
+        ? `|seat:${Number(yearHint) % 6}` : '';
+      const cacheKey = `${familyKey || String(contestType || '').trim()}|${String(countyName || '').trim().toUpperCase()}${senateSeatKey}`;
       try {
         const cached = countyTrendSeriesCache && countyTrendSeriesCache.get ? countyTrendSeriesCache.get(cacheKey) : null;
         if (Array.isArray(cached)) return cached.slice();
       } catch (_) {}
 
-      const entries = getTrendManifestEntriesForContestType(contestType);
+      const entries = getTrendManifestEntriesForContestType(contestType, yearHint);
 
       const target = normalizeCountyToken(countyName);
       if (!target) return [];
@@ -16704,8 +16708,8 @@ document.addEventListener('DOMContentLoaded', function() {
       `;
     }
 
-    async function getPrecinctTrendSeries(contestType, precinctNormRaw, countyNameRaw = '') {
-      const entries = getTrendManifestEntriesForContestType(contestType);
+    async function getPrecinctTrendSeries(contestType, precinctNormRaw, countyNameRaw = '', yearHint = NaN) {
+      const entries = getTrendManifestEntriesForContestType(contestType, yearHint);
 
       const normalizedInput = normalizeCountyToken(precinctNormRaw);
       const countyNormHint = normalizeCountyToken(countyNameRaw);
@@ -21176,7 +21180,7 @@ document.addEventListener('DOMContentLoaded', function() {
   // Populate trends asynchronously from manifest slices (does not block UI).
   (async () => {
     try {
-      const series = await getCountyTrendSeries(contestType, countyName);
+      const series = await getCountyTrendSeries(contestType, countyName, year);
       try {
         // Abort if the user has moved on to a different focus before the async load finishes.
         if ((contentEl?.dataset?.focusKey || '') !== focusKey) return;
@@ -25132,7 +25136,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         try {
-          const series = await getDistrictTrendSeries('congressional', contestType, districtNum);
+          const series = await getDistrictTrendSeries('congressional', contestType, districtNum, year);
           if (reqId !== districtSidebarRequestId) return;
           const el = document.getElementById('district-trends');
           if (el) el.innerHTML = renderDistrictTrendLinesHTML(series, { marginPrecision: 'default' });
@@ -25234,7 +25238,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         try {
-          const series = await getDistrictTrendSeries(scope, contestType, districtNum);
+          const series = await getDistrictTrendSeries(scope, contestType, districtNum, year);
           if (reqId !== districtSidebarRequestId) return;
           const el = document.getElementById('district-trends');
           if (el) el.innerHTML = renderDistrictTrendLinesHTML(series, { marginPrecision: isLincolnCountyEquivalentHouseDistrict(scope, districtNum) ? 'county' : 'default' });

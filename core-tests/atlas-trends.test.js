@@ -16,6 +16,20 @@ test('normalizes trend series by numeric year', () => {
   );
 });
 
+test('U.S. Senate timeline follows the selected six-year seat cycle', () => {
+  const entries = require('../data/contests/manifest.json').files
+    .filter(entry => entry.contest_type === 'us_senate');
+  assert.deepEqual(
+    AtlasTrends.filterElectionEntriesBySenateSeat(entries, 'us_senate', 2026).map(entry => entry.year),
+    [2002, 2008, 2014, 2020, 2026]
+  );
+  assert.deepEqual(
+    AtlasTrends.filterElectionEntriesBySenateSeat(entries, 'us_senate', 2022).map(entry => entry.year),
+    [2004, 2010, 2016, 2022]
+  );
+  assert.equal(AtlasTrends.filterElectionEntriesBySenateSeat(entries, 'president', 2026), entries);
+});
+
 test('analyzes long-run and recent partisan shifts', () => {
   const analysis = AtlasTrends.analyzeSeries([
     { year: 2024, margin: 8 },
