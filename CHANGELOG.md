@@ -10,6 +10,7 @@
 - Rebuilt those contests on all seven congressional and legislative line sets using 2020 block VAP for district splits. All plan totals reconcile exactly to official party totals; 1,771 district rows changed, including 12 winners. Regenerated the 2020→2026 Senate shift-scale report and updated provenance labels.
 - Added source checksums, a reproducible benchmark and application audit, and advanced the shared cache token to `2026-12-23-precinct-sort-v1`.
 - Rebuilt the eight DRA block exports from the same residential precinct sort, reconciling every county/office/candidate control to the regular returns before allocating votes to blocks. Compared with the previously published block files, 2024 House District 25 shifted by as much as 19.16 points, exposing the earlier early-vote-site allocation error; 20 district-contest winners changed across the comparison scopes. Direct U.S. House, State House, and State Senate DRA district vote counts now match the atlas district results exactly.
+- Added a county coverage audit documenting Rockingham's remaining administrative early-voting buckets (67.47% of its reconciled U.S. Senate votes) and nine NC House District 79 votes tagged to Dare's Kitty Hawk precinct despite its mapped blocks being in District 1. These affect precinct and block placement, not the official vote controls.
 
 ## December 2026
 

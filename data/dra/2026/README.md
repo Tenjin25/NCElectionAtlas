@@ -17,11 +17,14 @@ The geographic source is the [NCSBE 2026 residential precinct sort](https://dl.n
 
 These are certified-total election results allocated to blocks, not certified block-level vote counts. The residential precinct sort includes privacy noise, which is removed from each candidate's county/office total by reconciliation to the regular export. Residual non-geographic buckets are allocated to geographic precincts within their county and contest district. The 2025 OneMap block keys are carried forward to the 2026 precinct keyspace through `data/crosswalks/precinct_onemap_2025_12_to_sbe_2026_08_24_best_old_to_new.csv`; remaining unmatched precincts use the detailed overlap bridge or a same-county/district fallback. Precinct votes are then allocated to blocks by 2020 voting-age population, within the corresponding U.S. House, State House, or State Senate district where applicable. Integer largest-remainder rounding preserves the exact **county-by-district-by-party** totals, and therefore the county, district, and statewide totals, of the official export.
 
+**County exceptions:** Rockingham's sort still places 23,179 of 34,352 U.S. Senate votes (67.47%) in absentee, provisional, and `EARLY VOTING 1–4` buckets. Their precinct and block locations are allocated within Rockingham, so district margins involving Rockingham remain more uncertain than the word “precinct sort” alone suggests. Dare's U.S. Senate votes all have geographic precinct keys. In the NC House sort, nine HD-79 votes carry Dare's `KTHK` (Kitty Hawk) precinct code, although all 109 mapped Kitty Hawk blocks are in HD-1. The DRA builder assigns those nine votes to other Dare blocks in HD-79 to preserve the official district total. See `data/reports/ncsbe_2026_precinct_sort_county_coverage.json` for the full audit.
+
 Rebuild the files from the official source files:
 
 ```powershell
 python scripts/fetch_ncsbe_precinct_sorts.py --years 2026 --manifest data/reports/ncsbe_2026_precinct_sort_sources.json
 python scripts/build_2026_precinct_sort_reconciled_csv.py
+python scripts/audit_2026_precinct_sort_county_coverage.py
 python scripts/build_2026_dra_block_csvs.py
 ```
 

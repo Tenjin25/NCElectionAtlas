@@ -464,7 +464,8 @@ python scripts/apply_ncsbe_all_plans_precinct_sort_benchmarks.py --benchmark dat
 node scripts/build_2026_scale_breakers_report.js
 ```
 
-The five statewide precinct slices now contain 2,626 geographic precinct rows. The sort restored Henderson's Etowah Valley (`EV`) precinct and removed seven early-vote site rows and one Wake administrative row that had been shown as geographic precincts. District totals remain estimates where a precinct crosses a district line. The DRA block exports and review-only 2022-line projections are separate outputs and still use the regular 2026 export.
+The five statewide precinct slices now contain 2,626 geographic precinct rows. The sort restored Henderson's Etowah Valley (`EV`) precinct and removed seven early-vote site rows and one Wake administrative row that had been shown as geographic precincts. District totals remain estimates where a precinct crosses a district line.
+The sort is incomplete as a residential geography source in Rockingham: 67.47% of its U.S. Senate votes remain in administrative absentee, provisional, or early-voting buckets and are allocated within the county. Dare's Senate sort is fully geographic, but nine NC House HD-79 votes carry the Kitty Hawk (`KTHK`) code even though its mapped blocks are in HD-1; DRA places those votes elsewhere in Dare's HD-79. The [county coverage audit](data/reports/ncsbe_2026_precinct_sort_county_coverage.json) records these and other residual buckets. The DRA block exports now use the precinct sort; the review-only 2022-line projections remain separate and use the regular 2026 export.
 
 ```powershell
 python tools/convert_to_openelections.py `

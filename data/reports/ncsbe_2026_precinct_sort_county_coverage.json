@@ -1,0 +1,915 @@
+{
+  "source": "downloads/ncsbe/2026_precinct_sort_reconciled.csv",
+  "geographic_key_basis": "data/crosswalks/precinct_onemap_2025_12_to_sbe_2026_08_24_best_old_to_new.csv",
+  "administrative_bucket_contest_count": 69,
+  "administrative_bucket_exceptions": [
+    {
+      "county": "ROCKINGHAM",
+      "office": "US SENATE",
+      "administrative_votes": 23179,
+      "total_votes": 34352,
+      "administrative_share_pct": 67.47,
+      "buckets": {
+        "ABSENTEE": 407,
+        "EARLY VOTING 1": 4771,
+        "EARLY VOTING 2": 7287,
+        "EARLY VOTING 3": 4333,
+        "EARLY VOTING 4": 6154,
+        "PROVISIONAL": 227
+      }
+    },
+    {
+      "county": "ROCKINGHAM",
+      "office": "US HOUSE OF REPRESENTATIVES DISTRICT 05",
+      "administrative_votes": 23123,
+      "total_votes": 34284,
+      "administrative_share_pct": 67.45,
+      "buckets": {
+        "ABSENTEE": 404,
+        "EARLY VOTING 1": 4759,
+        "EARLY VOTING 2": 7268,
+        "EARLY VOTING 3": 4317,
+        "EARLY VOTING 4": 6148,
+        "PROVISIONAL": 227
+      }
+    },
+    {
+      "county": "ROCKINGHAM",
+      "office": "NC STATE SENATE DISTRICT 26",
+      "administrative_votes": 23101,
+      "total_votes": 34266,
+      "administrative_share_pct": 67.42,
+      "buckets": {
+        "ABSENTEE": 402,
+        "EARLY VOTING 1": 4741,
+        "EARLY VOTING 2": 7280,
+        "EARLY VOTING 3": 4320,
+        "EARLY VOTING 4": 6134,
+        "PROVISIONAL": 224
+      }
+    },
+    {
+      "county": "ROCKINGHAM",
+      "office": "NC HOUSE OF REPRESENTATIVES DISTRICT 065",
+      "administrative_votes": 23006,
+      "total_votes": 34090,
+      "administrative_share_pct": 67.49,
+      "buckets": {
+        "ABSENTEE": 394,
+        "EARLY VOTING 1": 4739,
+        "EARLY VOTING 2": 7237,
+        "EARLY VOTING 3": 4296,
+        "EARLY VOTING 4": 6116,
+        "PROVISIONAL": 224
+      }
+    },
+    {
+      "county": "ROCKINGHAM",
+      "office": "NC SUPREME COURT ASSOCIATE JUSTICE SEAT 01",
+      "administrative_votes": 22896,
+      "total_votes": 33932,
+      "administrative_share_pct": 67.48,
+      "buckets": {
+        "ABSENTEE": 401,
+        "EARLY VOTING 1": 4717,
+        "EARLY VOTING 2": 7219,
+        "EARLY VOTING 3": 4264,
+        "EARLY VOTING 4": 6073,
+        "PROVISIONAL": 222
+      }
+    },
+    {
+      "county": "ROCKINGHAM",
+      "office": "NC COURT OF APPEALS JUDGE SEAT 01",
+      "administrative_votes": 22880,
+      "total_votes": 33879,
+      "administrative_share_pct": 67.53,
+      "buckets": {
+        "ABSENTEE": 400,
+        "EARLY VOTING 1": 4719,
+        "EARLY VOTING 2": 7206,
+        "EARLY VOTING 3": 4270,
+        "EARLY VOTING 4": 6061,
+        "PROVISIONAL": 224
+      }
+    },
+    {
+      "county": "ROCKINGHAM",
+      "office": "NC COURT OF APPEALS JUDGE SEAT 02",
+      "administrative_votes": 22818,
+      "total_votes": 33815,
+      "administrative_share_pct": 67.48,
+      "buckets": {
+        "ABSENTEE": 400,
+        "EARLY VOTING 1": 4707,
+        "EARLY VOTING 2": 7191,
+        "EARLY VOTING 3": 4255,
+        "EARLY VOTING 4": 6040,
+        "PROVISIONAL": 225
+      }
+    },
+    {
+      "county": "ROCKINGHAM",
+      "office": "NC COURT OF APPEALS JUDGE SEAT 03",
+      "administrative_votes": 22817,
+      "total_votes": 33801,
+      "administrative_share_pct": 67.5,
+      "buckets": {
+        "ABSENTEE": 399,
+        "EARLY VOTING 1": 4711,
+        "EARLY VOTING 2": 7195,
+        "EARLY VOTING 3": 4255,
+        "EARLY VOTING 4": 6031,
+        "PROVISIONAL": 226
+      }
+    },
+    {
+      "county": "PITT",
+      "office": "NC STATE SENATE DISTRICT 05",
+      "administrative_votes": 361,
+      "total_votes": 62900,
+      "administrative_share_pct": 0.57,
+      "buckets": {
+        "PROVISIONAL": 320,
+        "TRANSFER": 41
+      }
+    },
+    {
+      "county": "PITT",
+      "office": "NC SUPREME COURT ASSOCIATE JUSTICE SEAT 01",
+      "administrative_votes": 358,
+      "total_votes": 62878,
+      "administrative_share_pct": 0.57,
+      "buckets": {
+        "PROVISIONAL": 318,
+        "TRANSFER": 40
+      }
+    },
+    {
+      "county": "PITT",
+      "office": "US HOUSE OF REPRESENTATIVES DISTRICT 03",
+      "administrative_votes": 358,
+      "total_votes": 63154,
+      "administrative_share_pct": 0.57,
+      "buckets": {
+        "PROVISIONAL": 320,
+        "TRANSFER": 38
+      }
+    },
+    {
+      "county": "PITT",
+      "office": "NC COURT OF APPEALS JUDGE SEAT 01",
+      "administrative_votes": 357,
+      "total_votes": 62653,
+      "administrative_share_pct": 0.57,
+      "buckets": {
+        "PROVISIONAL": 318,
+        "TRANSFER": 39
+      }
+    },
+    {
+      "county": "PITT",
+      "office": "US SENATE",
+      "administrative_votes": 357,
+      "total_votes": 63153,
+      "administrative_share_pct": 0.57,
+      "buckets": {
+        "PROVISIONAL": 320,
+        "TRANSFER": 37
+      }
+    },
+    {
+      "county": "PITT",
+      "office": "NC COURT OF APPEALS JUDGE SEAT 03",
+      "administrative_votes": 354,
+      "total_votes": 62438,
+      "administrative_share_pct": 0.57,
+      "buckets": {
+        "PROVISIONAL": 316,
+        "TRANSFER": 38
+      }
+    },
+    {
+      "county": "PITT",
+      "office": "NC COURT OF APPEALS JUDGE SEAT 02",
+      "administrative_votes": 353,
+      "total_votes": 62541,
+      "administrative_share_pct": 0.56,
+      "buckets": {
+        "PROVISIONAL": 316,
+        "TRANSFER": 37
+      }
+    },
+    {
+      "county": "DURHAM",
+      "office": "US SENATE",
+      "administrative_votes": 285,
+      "total_votes": 151590,
+      "administrative_share_pct": 0.19,
+      "buckets": {
+        "EV BOE": 11,
+        "EV DUKE": 22,
+        "EV ENO": 34,
+        "EV ERL": 37,
+        "EV LRC": 8,
+        "EV MAIN": 28,
+        "EV NCCU": 17,
+        "EV NRL": 9,
+        "EV SHS": 73,
+        "EV SRL": 35,
+        "PROVISIONAL": 11
+      }
+    },
+    {
+      "county": "DURHAM",
+      "office": "NC COURT OF APPEALS JUDGE SEAT 01",
+      "administrative_votes": 284,
+      "total_votes": 150403,
+      "administrative_share_pct": 0.19,
+      "buckets": {
+        "EV BOE": 11,
+        "EV DUKE": 22,
+        "EV ENO": 33,
+        "EV ERL": 37,
+        "EV LRC": 10,
+        "EV MAIN": 28,
+        "EV NCCU": 15,
+        "EV NRL": 9,
+        "EV SHS": 73,
+        "EV SRL": 35,
+        "PROVISIONAL": 11
+      }
+    },
+    {
+      "county": "DURHAM",
+      "office": "NC COURT OF APPEALS JUDGE SEAT 02",
+      "administrative_votes": 284,
+      "total_votes": 150461,
+      "administrative_share_pct": 0.19,
+      "buckets": {
+        "EV BOE": 11,
+        "EV DUKE": 22,
+        "EV ENO": 34,
+        "EV ERL": 37,
+        "EV LRC": 10,
+        "EV MAIN": 28,
+        "EV NCCU": 15,
+        "EV NRL": 9,
+        "EV SHS": 73,
+        "EV SRL": 34,
+        "PROVISIONAL": 11
+      }
+    },
+    {
+      "county": "DURHAM",
+      "office": "NC SUPREME COURT ASSOCIATE JUSTICE SEAT 01",
+      "administrative_votes": 284,
+      "total_votes": 151083,
+      "administrative_share_pct": 0.19,
+      "buckets": {
+        "EV BOE": 11,
+        "EV DUKE": 22,
+        "EV ENO": 34,
+        "EV ERL": 37,
+        "EV LRC": 8,
+        "EV MAIN": 28,
+        "EV NCCU": 16,
+        "EV NRL": 9,
+        "EV SHS": 73,
+        "EV SRL": 35,
+        "PROVISIONAL": 11
+      }
+    },
+    {
+      "county": "DURHAM",
+      "office": "NC COURT OF APPEALS JUDGE SEAT 03",
+      "administrative_votes": 283,
+      "total_votes": 150345,
+      "administrative_share_pct": 0.19,
+      "buckets": {
+        "EV BOE": 11,
+        "EV DUKE": 22,
+        "EV ENO": 34,
+        "EV ERL": 36,
+        "EV LRC": 8,
+        "EV MAIN": 28,
+        "EV NCCU": 17,
+        "EV NRL": 9,
+        "EV SHS": 73,
+        "EV SRL": 34,
+        "PROVISIONAL": 11
+      }
+    },
+    {
+      "county": "DURHAM",
+      "office": "US HOUSE OF REPRESENTATIVES DISTRICT 04",
+      "administrative_votes": 282,
+      "total_votes": 150618,
+      "administrative_share_pct": 0.19,
+      "buckets": {
+        "EV BOE": 11,
+        "EV DUKE": 21,
+        "EV ENO": 34,
+        "EV ERL": 37,
+        "EV LRC": 9,
+        "EV MAIN": 28,
+        "EV NCCU": 16,
+        "EV NRL": 9,
+        "EV SHS": 72,
+        "EV SRL": 35,
+        "PROVISIONAL": 10
+      }
+    },
+    {
+      "county": "PITT",
+      "office": "NC HOUSE OF REPRESENTATIVES DISTRICT 009",
+      "administrative_votes": 202,
+      "total_votes": 36494,
+      "administrative_share_pct": 0.55,
+      "buckets": {
+        "PROVISIONAL": 190,
+        "TRANSFER": 12
+      }
+    },
+    {
+      "county": "DURHAM",
+      "office": "NC STATE SENATE DISTRICT 22",
+      "administrative_votes": 182,
+      "total_votes": 86105,
+      "administrative_share_pct": 0.21,
+      "buckets": {
+        "EV BOE": 5,
+        "EV DUKE": 20,
+        "EV ENO": 9,
+        "EV ERL": 29,
+        "EV LRC": 10,
+        "EV MAIN": 19,
+        "EV NCCU": 5,
+        "EV NRL": 8,
+        "EV SHS": 68,
+        "EV SRL": 3,
+        "PROVISIONAL": 6
+      }
+    },
+    {
+      "county": "PITT",
+      "office": "NC HOUSE OF REPRESENTATIVES DISTRICT 008",
+      "administrative_votes": 152,
+      "total_votes": 26330,
+      "administrative_share_pct": 0.58,
+      "buckets": {
+        "PROVISIONAL": 128,
+        "TRANSFER": 24
+      }
+    },
+    {
+      "county": "STANLY",
+      "office": "NC HOUSE OF REPRESENTATIVES DISTRICT 067",
+      "administrative_votes": 122,
+      "total_votes": 24369,
+      "administrative_share_pct": 0.5,
+      "buckets": {
+        "ABSENTEE": 27,
+        "EV BOE": 45,
+        "EV LOC": 30,
+        "PROVISIONAL": 20
+      }
+    },
+    {
+      "county": "STANLY",
+      "office": "US SENATE",
+      "administrative_votes": 122,
+      "total_votes": 24560,
+      "administrative_share_pct": 0.5,
+      "buckets": {
+        "ABSENTEE": 27,
+        "EV BOE": 45,
+        "EV LOC": 30,
+        "PROVISIONAL": 20
+      }
+    },
+    {
+      "county": "STANLY",
+      "office": "NC COURT OF APPEALS JUDGE SEAT 01",
+      "administrative_votes": 121,
+      "total_votes": 24318,
+      "administrative_share_pct": 0.5,
+      "buckets": {
+        "ABSENTEE": 27,
+        "EV BOE": 45,
+        "EV LOC": 29,
+        "PROVISIONAL": 20
+      }
+    },
+    {
+      "county": "STANLY",
+      "office": "NC COURT OF APPEALS JUDGE SEAT 03",
+      "administrative_votes": 121,
+      "total_votes": 24284,
+      "administrative_share_pct": 0.5,
+      "buckets": {
+        "ABSENTEE": 27,
+        "EV BOE": 44,
+        "EV LOC": 30,
+        "PROVISIONAL": 20
+      }
+    },
+    {
+      "county": "STANLY",
+      "office": "NC COURT OF APPEALS JUDGE SEAT 02",
+      "administrative_votes": 120,
+      "total_votes": 24302,
+      "administrative_share_pct": 0.49,
+      "buckets": {
+        "ABSENTEE": 27,
+        "EV BOE": 45,
+        "EV LOC": 28,
+        "PROVISIONAL": 20
+      }
+    },
+    {
+      "county": "STANLY",
+      "office": "NC STATE SENATE DISTRICT 33",
+      "administrative_votes": 120,
+      "total_votes": 24390,
+      "administrative_share_pct": 0.49,
+      "buckets": {
+        "ABSENTEE": 27,
+        "EV BOE": 45,
+        "EV LOC": 28,
+        "PROVISIONAL": 20
+      }
+    },
+    {
+      "county": "STANLY",
+      "office": "NC SUPREME COURT ASSOCIATE JUSTICE SEAT 01",
+      "administrative_votes": 120,
+      "total_votes": 24367,
+      "administrative_share_pct": 0.49,
+      "buckets": {
+        "ABSENTEE": 26,
+        "EV BOE": 45,
+        "EV LOC": 29,
+        "PROVISIONAL": 20
+      }
+    },
+    {
+      "county": "STANLY",
+      "office": "US HOUSE OF REPRESENTATIVES DISTRICT 08",
+      "administrative_votes": 120,
+      "total_votes": 24498,
+      "administrative_share_pct": 0.49,
+      "buckets": {
+        "ABSENTEE": 27,
+        "EV BOE": 45,
+        "EV LOC": 28,
+        "PROVISIONAL": 20
+      }
+    },
+    {
+      "county": "DURHAM",
+      "office": "NC HOUSE OF REPRESENTATIVES DISTRICT 031",
+      "administrative_votes": 109,
+      "total_votes": 37286,
+      "administrative_share_pct": 0.29,
+      "buckets": {
+        "EV BOE": 4,
+        "EV DUKE": 2,
+        "EV ENO": 3,
+        "EV ERL": 18,
+        "EV MAIN": 11,
+        "EV NCCU": 9,
+        "EV SHS": 48,
+        "EV SRL": 10,
+        "PROVISIONAL": 4
+      }
+    },
+    {
+      "county": "AVERY",
+      "office": "NC HOUSE OF REPRESENTATIVES DISTRICT 085",
+      "administrative_votes": 106,
+      "total_votes": 6768,
+      "administrative_share_pct": 1.57,
+      "buckets": {
+        "ABSENTEE": 5,
+        "EARLY VOTING": 10,
+        "PROVISONAL": 91
+      }
+    },
+    {
+      "county": "AVERY",
+      "office": "NC COURT OF APPEALS JUDGE SEAT 01",
+      "administrative_votes": 105,
+      "total_votes": 6695,
+      "administrative_share_pct": 1.57,
+      "buckets": {
+        "ABSENTEE": 3,
+        "EARLY VOTING": 10,
+        "PROVISONAL": 92
+      }
+    },
+    {
+      "county": "AVERY",
+      "office": "NC COURT OF APPEALS JUDGE SEAT 02",
+      "administrative_votes": 105,
+      "total_votes": 6680,
+      "administrative_share_pct": 1.57,
+      "buckets": {
+        "ABSENTEE": 3,
+        "EARLY VOTING": 10,
+        "PROVISONAL": 92
+      }
+    },
+    {
+      "county": "AVERY",
+      "office": "NC COURT OF APPEALS JUDGE SEAT 03",
+      "administrative_votes": 105,
+      "total_votes": 6684,
+      "administrative_share_pct": 1.57,
+      "buckets": {
+        "ABSENTEE": 3,
+        "EARLY VOTING": 10,
+        "PROVISONAL": 92
+      }
+    },
+    {
+      "county": "AVERY",
+      "office": "NC STATE SENATE DISTRICT 47",
+      "administrative_votes": 104,
+      "total_votes": 6714,
+      "administrative_share_pct": 1.55,
+      "buckets": {
+        "ABSENTEE": 3,
+        "EARLY VOTING": 10,
+        "PROVISONAL": 91
+      }
+    },
+    {
+      "county": "AVERY",
+      "office": "NC SUPREME COURT ASSOCIATE JUSTICE SEAT 01",
+      "administrative_votes": 103,
+      "total_votes": 6698,
+      "administrative_share_pct": 1.54,
+      "buckets": {
+        "ABSENTEE": 3,
+        "EARLY VOTING": 10,
+        "PROVISONAL": 90
+      }
+    },
+    {
+      "county": "AVERY",
+      "office": "US HOUSE OF REPRESENTATIVES DISTRICT 11",
+      "administrative_votes": 103,
+      "total_votes": 6762,
+      "administrative_share_pct": 1.52,
+      "buckets": {
+        "ABSENTEE": 3,
+        "EARLY VOTING": 10,
+        "PROVISONAL": 90
+      }
+    },
+    {
+      "county": "AVERY",
+      "office": "US SENATE",
+      "administrative_votes": 103,
+      "total_votes": 6796,
+      "administrative_share_pct": 1.52,
+      "buckets": {
+        "ABSENTEE": 3,
+        "EARLY VOTING": 10,
+        "PROVISONAL": 90
+      }
+    },
+    {
+      "county": "DURHAM",
+      "office": "NC STATE SENATE DISTRICT 20",
+      "administrative_votes": 90,
+      "total_votes": 56587,
+      "administrative_share_pct": 0.16,
+      "buckets": {
+        "EV BOE": 6,
+        "EV DUKE": 2,
+        "EV ENO": 21,
+        "EV ERL": 5,
+        "EV MAIN": 7,
+        "EV NCCU": 10,
+        "EV SHS": 5,
+        "EV SRL": 30,
+        "PROVISIONAL": 4
+      }
+    },
+    {
+      "county": "DURHAM",
+      "office": "NC HOUSE OF REPRESENTATIVES DISTRICT 030",
+      "administrative_votes": 76,
+      "total_votes": 37585,
+      "administrative_share_pct": 0.2,
+      "buckets": {
+        "EV BOE": 3,
+        "EV DUKE": 16,
+        "EV ENO": 4,
+        "EV ERL": 9,
+        "EV LRC": 2,
+        "EV MAIN": 16,
+        "EV NCCU": 4,
+        "EV NRL": 4,
+        "EV SHS": 16,
+        "EV SRL": 2
+      }
+    },
+    {
+      "county": "DURHAM",
+      "office": "NC HOUSE OF REPRESENTATIVES DISTRICT 029",
+      "administrative_votes": 62,
+      "total_votes": 41114,
+      "administrative_share_pct": 0.15,
+      "buckets": {
+        "EV BOE": 4,
+        "EV DUKE": 5,
+        "EV ENO": 21,
+        "EV ERL": 1,
+        "EV MAIN": 2,
+        "EV NCCU": 3,
+        "EV SHS": 1,
+        "EV SRL": 20,
+        "PROVISIONAL": 5
+      }
+    },
+    {
+      "county": "HALIFAX",
+      "office": "NC HOUSE OF REPRESENTATIVES DISTRICT 027",
+      "administrative_votes": 38,
+      "total_votes": 17632,
+      "administrative_share_pct": 0.22,
+      "buckets": {
+        "EV RRA": 31,
+        "PROVISIONAL": 7
+      }
+    },
+    {
+      "county": "HALIFAX",
+      "office": "NC STATE SENATE DISTRICT 02",
+      "administrative_votes": 38,
+      "total_votes": 17582,
+      "administrative_share_pct": 0.22,
+      "buckets": {
+        "EV RRA": 30,
+        "PROVISIONAL": 8
+      }
+    },
+    {
+      "county": "HALIFAX",
+      "office": "US HOUSE OF REPRESENTATIVES DISTRICT 01",
+      "administrative_votes": 38,
+      "total_votes": 17716,
+      "administrative_share_pct": 0.21,
+      "buckets": {
+        "EV RRA": 31,
+        "PROVISIONAL": 7
+      }
+    },
+    {
+      "county": "HALIFAX",
+      "office": "NC COURT OF APPEALS JUDGE SEAT 01",
+      "administrative_votes": 37,
+      "total_votes": 17555,
+      "administrative_share_pct": 0.21,
+      "buckets": {
+        "EV RRA": 30,
+        "PROVISIONAL": 7
+      }
+    },
+    {
+      "county": "HALIFAX",
+      "office": "NC COURT OF APPEALS JUDGE SEAT 02",
+      "administrative_votes": 37,
+      "total_votes": 17514,
+      "administrative_share_pct": 0.21,
+      "buckets": {
+        "EV RRA": 30,
+        "PROVISIONAL": 7
+      }
+    },
+    {
+      "county": "HALIFAX",
+      "office": "NC COURT OF APPEALS JUDGE SEAT 03",
+      "administrative_votes": 36,
+      "total_votes": 17498,
+      "administrative_share_pct": 0.21,
+      "buckets": {
+        "EV RRA": 30,
+        "PROVISIONAL": 6
+      }
+    },
+    {
+      "county": "HALIFAX",
+      "office": "NC SUPREME COURT ASSOCIATE JUSTICE SEAT 01",
+      "administrative_votes": 36,
+      "total_votes": 17648,
+      "administrative_share_pct": 0.2,
+      "buckets": {
+        "EV RRA": 30,
+        "PROVISIONAL": 6
+      }
+    },
+    {
+      "county": "HALIFAX",
+      "office": "US SENATE",
+      "administrative_votes": 35,
+      "total_votes": 17752,
+      "administrative_share_pct": 0.2,
+      "buckets": {
+        "EV RRA": 30,
+        "PROVISIONAL": 5
+      }
+    },
+    {
+      "county": "NORTHAMPTON",
+      "office": "NC COURT OF APPEALS JUDGE SEAT 01",
+      "administrative_votes": 20,
+      "total_votes": 6912,
+      "administrative_share_pct": 0.29,
+      "buckets": {
+        "EV RICH SQUARE": 20
+      }
+    },
+    {
+      "county": "NORTHAMPTON",
+      "office": "NC COURT OF APPEALS JUDGE SEAT 02",
+      "administrative_votes": 20,
+      "total_votes": 6898,
+      "administrative_share_pct": 0.29,
+      "buckets": {
+        "EV RICH SQUARE": 20
+      }
+    },
+    {
+      "county": "NORTHAMPTON",
+      "office": "NC STATE SENATE DISTRICT 01",
+      "administrative_votes": 20,
+      "total_votes": 6936,
+      "administrative_share_pct": 0.29,
+      "buckets": {
+        "EV RICH SQUARE": 20
+      }
+    },
+    {
+      "county": "NORTHAMPTON",
+      "office": "NC SUPREME COURT ASSOCIATE JUSTICE SEAT 01",
+      "administrative_votes": 20,
+      "total_votes": 6950,
+      "administrative_share_pct": 0.29,
+      "buckets": {
+        "EV RICH SQUARE": 20
+      }
+    },
+    {
+      "county": "NORTHAMPTON",
+      "office": "US SENATE",
+      "administrative_votes": 20,
+      "total_votes": 7020,
+      "administrative_share_pct": 0.28,
+      "buckets": {
+        "EV RICH SQUARE": 20
+      }
+    },
+    {
+      "county": "NORTHAMPTON",
+      "office": "NC COURT OF APPEALS JUDGE SEAT 03",
+      "administrative_votes": 19,
+      "total_votes": 6881,
+      "administrative_share_pct": 0.28,
+      "buckets": {
+        "EV RICH SQUARE": 19
+      }
+    },
+    {
+      "county": "NORTHAMPTON",
+      "office": "US HOUSE OF REPRESENTATIVES DISTRICT 01",
+      "administrative_votes": 19,
+      "total_votes": 6999,
+      "administrative_share_pct": 0.27,
+      "buckets": {
+        "EV RICH SQUARE": 19
+      }
+    },
+    {
+      "county": "DURHAM",
+      "office": "NC HOUSE OF REPRESENTATIVES DISTRICT 002",
+      "administrative_votes": 18,
+      "total_votes": 18313,
+      "administrative_share_pct": 0.1,
+      "buckets": {
+        "EV BOE": 1,
+        "EV DUKE": 1,
+        "EV ERL": 2,
+        "EV LRC": 6,
+        "EV MAIN": 1,
+        "EV NRL": 6,
+        "EV SHS": 1
+      }
+    },
+    {
+      "county": "NORTHAMPTON",
+      "office": "NC HOUSE OF REPRESENTATIVES DISTRICT 027",
+      "administrative_votes": 18,
+      "total_votes": 6945,
+      "administrative_share_pct": 0.26,
+      "buckets": {
+        "EV RICH SQUARE": 18
+      }
+    },
+    {
+      "county": "STOKES",
+      "office": "NC COURT OF APPEALS JUDGE SEAT 01",
+      "administrative_votes": 5,
+      "total_votes": 17330,
+      "administrative_share_pct": 0.03,
+      "buckets": {
+        "EV DANBURY": 5
+      }
+    },
+    {
+      "county": "STOKES",
+      "office": "NC COURT OF APPEALS JUDGE SEAT 02",
+      "administrative_votes": 5,
+      "total_votes": 17283,
+      "administrative_share_pct": 0.03,
+      "buckets": {
+        "EV DANBURY": 5
+      }
+    },
+    {
+      "county": "STOKES",
+      "office": "NC COURT OF APPEALS JUDGE SEAT 03",
+      "administrative_votes": 5,
+      "total_votes": 17304,
+      "administrative_share_pct": 0.03,
+      "buckets": {
+        "EV DANBURY": 5
+      }
+    },
+    {
+      "county": "STOKES",
+      "office": "NC HOUSE OF REPRESENTATIVES DISTRICT 091",
+      "administrative_votes": 5,
+      "total_votes": 17455,
+      "administrative_share_pct": 0.03,
+      "buckets": {
+        "EV DANBURY": 5
+      }
+    },
+    {
+      "county": "STOKES",
+      "office": "NC STATE SENATE DISTRICT 31",
+      "administrative_votes": 5,
+      "total_votes": 17344,
+      "administrative_share_pct": 0.03,
+      "buckets": {
+        "EV DANBURY": 5
+      }
+    },
+    {
+      "county": "STOKES",
+      "office": "NC SUPREME COURT ASSOCIATE JUSTICE SEAT 01",
+      "administrative_votes": 5,
+      "total_votes": 17329,
+      "administrative_share_pct": 0.03,
+      "buckets": {
+        "EV DANBURY": 5
+      }
+    },
+    {
+      "county": "STOKES",
+      "office": "US HOUSE OF REPRESENTATIVES DISTRICT 05",
+      "administrative_votes": 5,
+      "total_votes": 17526,
+      "administrative_share_pct": 0.03,
+      "buckets": {
+        "EV DANBURY": 5
+      }
+    },
+    {
+      "county": "STOKES",
+      "office": "US SENATE",
+      "administrative_votes": 5,
+      "total_votes": 17512,
+      "administrative_share_pct": 0.03,
+      "buckets": {
+        "EV DANBURY": 5
+      }
+    }
+  ],
+  "kitty_hawk_house_exception": {
+    "county": "DARE",
+    "precinct": "KTHK",
+    "name": "KITTY HAWK",
+    "sort_office": "NC HOUSE OF REPRESENTATIVES DISTRICT 079",
+    "votes": 9,
+    "mapped_house_districts": [
+      "1"
+    ],
+    "mapped_blocks": 109,
+    "dra_treatment": "Allocated within Dare HD-79, not to Kitty Hawk's HD-1 blocks"
+  }
+}

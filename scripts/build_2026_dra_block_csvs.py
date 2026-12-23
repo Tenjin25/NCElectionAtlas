@@ -371,6 +371,7 @@ def main() -> None:
         "precinct_sort_source": "https://dl.ncsbe.gov/?prefix=ENRS/2026_11_03/results_precinct_sort/",
         "official_control": "data/2026/20261103__nc__general__precinct.csv",
         "source_checksums": "data/reports/ncsbe_2026_precinct_sort_sources.json",
+        "source_coverage_audit": "data/reports/ncsbe_2026_precinct_sort_county_coverage.json",
         "allocation": "Residential precinct sort reconciled to official candidate totals; 2025 block-to-2026 precinct key bridge, 2020 voting-age population, and county-district-party largest-remainder rounding",
         "precinct_key_bridge": args.precinct_key_bridge_csv.relative_to(ROOT).as_posix(),
         "precinct_bridge": args.precinct_bridge_csv.relative_to(ROOT).as_posix(),
