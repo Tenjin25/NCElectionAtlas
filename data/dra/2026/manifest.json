@@ -1,8 +1,13 @@
 {
   "year": 2026,
   "geography": "2020 Census blocks",
-  "source": "data/2026/20261103__nc__general__precinct.csv",
-  "allocation": "2020 voting-age population with statewide largest-remainder integer rounding",
+  "source": "downloads/ncsbe/2026_precinct_sort_reconciled.csv",
+  "precinct_sort_source": "https://dl.ncsbe.gov/?prefix=ENRS/2026_11_03/results_precinct_sort/",
+  "official_control": "data/2026/20261103__nc__general__precinct.csv",
+  "source_checksums": "data/reports/ncsbe_2026_precinct_sort_sources.json",
+  "allocation": "Residential precinct sort reconciled to official candidate totals; 2025 block-to-2026 precinct key bridge, 2020 voting-age population, and county-district-party largest-remainder rounding",
+  "precinct_key_bridge": "data/crosswalks/precinct_onemap_2025_12_to_sbe_2026_08_24_best_old_to_new.csv",
+  "precinct_bridge": "data/crosswalks/precinct_onemap_2025_12_to_sbe_2026_08_24_detail.csv",
   "files": [
     {
       "contest_type": "us_senate",

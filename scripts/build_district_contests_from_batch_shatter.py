@@ -598,8 +598,15 @@ def is_non_geographic_precinct(name: str, county: str | None = None) -> bool:
     # Some counties use a compact "ONESTOP" label.
     if t == "ONESTOP" or t.startswith("ONESTOP "):
         return True
-    # Bare "EV" appears in some county exports (e.g. Henderson) as an early-vote bucket.
+    # Henderson EV is Etowah Valley, a real precinct in the 2026 SBE layer.
+    if c == "HENDERSON" and t == "EV":
+        return False
+    # Bare "EV" elsewhere can be an early-vote bucket.
     if t == "EV" or re.match(r"^EV[A-Z0-9]+$", t):
+        return True
+    # Early-vote site labels in the 2026 precinct export use a trailing EV
+    # (for example, "NASHVILLE EV" and "MA EV"). They have no polygon.
+    if re.search(r"(?:^|[^A-Z0-9])EV$", t):
         return True
     # Buncombe 2020 OE uses 4-letter early-vote *site* codes (AVML, WGSC, …) alongside
     # geographic decimal precincts (01.1). Those sites must allocate, not choropleth.
