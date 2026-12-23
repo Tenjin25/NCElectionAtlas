@@ -12,6 +12,7 @@
     if (!source) return '';
     const known = {
       batch_shatter_vap_party_split: 'Precinct results reallocated with VAP weights',
+      ncsbe_2026_precinct_sort_reconciled: 'NCSBE residential precinct sort reconciled to certified totals',
       sbe2020_to_onemap2025_12_vap_bridge: 'NCSBE results bridged to the current precinct basis',
       county_totals: 'Certified county totals',
       ncga_statpack: 'Official NCGA StatPack district totals'
@@ -32,7 +33,7 @@
     const modeled = !!context.modeled || /model/i.test(cleanToken(meta.source));
     const fallbackScope = cleanToken(context.fallbackScope || context.rowMeta?.__fallback_scope).toLowerCase();
     const coverage = coverageValue(meta);
-    const calibrated = !!meta.ncga_statpack_calibrated || !!meta.margin_calibrated_to;
+    const calibrated = !!meta.ncga_statpack_calibrated || !!meta.ncsbe_precinct_sort_calibrated || !!meta.margin_calibrated_to;
     const exactCounty = kind === 'county' && !!context.hasOfficialCountyTotal && fallbackScope !== 'county';
     const exactRegion = kind === 'region' && !!context.hasOfficialCountyTotal;
     const nongeoMode = cleanToken(meta.nongeo_allocation_mode);
@@ -66,10 +67,19 @@
       label = 'Certified county sum';
       method = source || 'Sum of certified county totals';
       summary = 'The regional result sums certified totals from each included county.';
+    } else if (kind === 'precinct' && meta.precinct_sort_geography) {
+      level = 'medium-high';
+      label = 'Precinct-sorted';
+      summary = 'Residential precinct-sort votes are reconciled to certified county totals; the precinct sort includes privacy noise.';
     } else if (calibrated) {
       level = 'high';
       label = 'Calibrated estimate';
-      summary = 'The geographic allocation is reconciled to a trusted district benchmark.';
+      if (meta.ncsbe_precinct_sort_calibrated) {
+        method = 'NCSBE residential precinct sort and 2020 block VAP';
+        summary = 'District estimates use precinct-sort geography and reconcile to certified county totals.';
+      } else {
+        summary = 'The geographic allocation is reconciled to a trusted district benchmark.';
+      }
     } else if (coverage !== null && coverage >= 97) {
       level = 'medium-high';
       label = 'High-coverage estimate';

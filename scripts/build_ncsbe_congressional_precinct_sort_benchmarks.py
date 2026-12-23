@@ -19,6 +19,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import build_ncsbe2024_house_benchmarks as base  # noqa: E402
 import build_ncsbe_mggg_senate_congress_benchmarks as modern  # noqa: E402
 
+modern.NCSBE_FILES[2026] = ROOT / "data/2026/20261103__nc__general__precinct.csv"
+
 
 DEFAULT_OUTPUT = ROOT / "data/reports/ncsbe_all_plans_precinct_sort_benchmarks.json"
 DEFAULT_COMPARE = ROOT / "data/reports/ncsbe_all_plans_precinct_sort_compare.json"
@@ -195,6 +197,23 @@ def add_stable_precinct_fallbacks(block_precinct: pd.DataFrame) -> pd.DataFrame:
     return pd.concat([combined, w32], ignore_index=True).drop_duplicates(["block_geoid20", "precinct_id"])
 
 
+def use_2026_precinct_keys(block_precinct: pd.DataFrame) -> pd.DataFrame:
+    """Carry the 2025 block basis forward to merged/renamed 2026 precincts."""
+    path = ROOT / "data/crosswalks/precinct_onemap_2025_12_to_sbe_2026_08_24_best_old_to_new.csv"
+    bridge = pd.read_csv(path, dtype=str, usecols=["old_precinct_key", "new_precinct_key"])
+    mapping = dict(zip(clean(bridge["old_precinct_key"]), clean(bridge["new_precinct_key"])))
+    cv = pd.read_csv(ROOT / "data/crosswalks/block20_to_sbe_2015.csv", dtype=str, usecols=["block_geoid20", "precinct_id"])
+    cv = cv[clean(cv["precinct_id"]) == "HENDERSON - CV"]
+    block_precinct = pd.concat([block_precinct, cv], ignore_index=True)
+    old = clean(block_precinct["precinct_id"])
+    unmatched = sorted(set(old) - set(mapping) - {"HENDERSON - CV"})
+    if unmatched:
+        raise ValueError(f"2025 block precincts missing from 2026 bridge: {unmatched}")
+    result = block_precinct.copy()
+    result["precinct_id"] = old.map(mapping).fillna(old)
+    return result
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--years", nargs="+", type=int, default=list(YEARS))
@@ -220,7 +239,7 @@ def main() -> int:
         precinct, missing_cell_fallbacks = fill_missing_sort_cells(precinct, official)
         reconciled, reconciliation = base.reconcile_to_official(precinct, official)
         block_precinct = modern.load_crosswalk(crosswalk_path, "precinct_id", "block_geoid20")
-        block_precinct = add_stable_precinct_fallbacks(block_precinct)
+        block_precinct = use_2026_precinct_keys(block_precinct) if year == 2026 else add_stable_precinct_fallbacks(block_precinct)
         plan_outputs: dict[str, Any] = {}
         for plan_name, (scope, live_dir, spec) in PLAN_TARGETS.items():
             plan = modern.load_assignment(spec)

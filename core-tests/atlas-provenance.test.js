@@ -34,6 +34,15 @@ test('warns when a precinct is displaying a county fallback', () => {
   assert.equal(result.label, 'County fallback');
 });
 
+test('describes reconciled 2026 precinct-sort geography without calling its noisy counts certified', () => {
+  const result = provenance.describeProvenance({
+    source: 'ncsbe_2026_precinct_sort_reconciled', precinct_sort_geography: true
+  }, { kind: 'precinct' });
+  assert.equal(result.label, 'Precinct-sorted');
+  assert.equal(result.level, 'medium-high');
+  assert.match(result.summary, /privacy noise/i);
+});
+
 test('labels modeled contests without implying certified accuracy', () => {
   const result = provenance.describeProvenance({}, { kind: 'county', modeled: true });
   assert.equal(result.level, 'modeled');

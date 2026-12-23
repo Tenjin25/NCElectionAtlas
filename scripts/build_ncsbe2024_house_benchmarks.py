@@ -226,6 +226,7 @@ def is_nongeographic(precinct_id: str) -> bool:
         or "ABSENTEE" in code
         or "ONE STOP" in code
         or "PROVISIONAL" in code
+        or "PROVISONAL" in code
         or code.startswith(("TRANSFER", "CURBSIDE"))
         or code.endswith(" OS")
         or code in {"PROV"}

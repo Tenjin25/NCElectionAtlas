@@ -14,7 +14,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 
-DATES = {2016: "2016_11_08", 2018: "2018_11_06", 2020: "2020_11_03", 2022: "2022_11_08", 2024: "2024_11_05"}
+DATES = {2016: "2016_11_08", 2018: "2018_11_06", 2020: "2020_11_03", 2022: "2022_11_08", 2024: "2024_11_05", 2026: "2026_11_03"}
 BUCKET = "https://s3.amazonaws.com/dl.ncsbe.gov"
 
 

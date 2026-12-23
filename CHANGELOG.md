@@ -1,6 +1,14 @@
 # Change history
 
-**Last updated:** December 2, 2026
+**Last updated:** December 23, 2026
+
+## December 23, 2026
+
+### 2026 Residential Precinct Sort
+
+- Replaced the five statewide 2026 precinct distributions with the NCSBE residential precinct sort, reconciled by county, contest, and party to the regular certified-total export. Corrected the live precinct key set to 2,626 geographic rows, including Henderson's Etowah Valley precinct.
+- Rebuilt those contests on all seven congressional and legislative line sets using 2020 block VAP for district splits. All plan totals reconcile exactly to official party totals; 1,771 district rows changed, including 12 winners. Regenerated the 2020→2026 Senate shift-scale report and updated provenance labels.
+- Added source checksums, a reproducible benchmark and application audit, and advanced the shared cache token to `2026-12-23-precinct-sort-v1`.
 
 ## December 2026
 
