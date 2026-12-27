@@ -13,11 +13,27 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from calibrate_district_slices_from_stats_csv import calculate_competitiveness  # noqa: E402
 from build_ncsbe_congressional_precinct_sort_benchmarks import exact_ncga_district  # noqa: E402
 
 
 FIELDS = ("dem_votes", "rep_votes", "other_votes", "total_votes", "margin", "margin_pct", "winner")
+VOTE_FIELDS = FIELDS[:3]
+
+
+def atlas_margin_color(margin_pct: float) -> str:
+    """Match categoryColorForMargin in the atlas for stored district colors."""
+    for threshold, republican, democratic in (
+        (40, "#67000d", "#08306b"),
+        (30, "#a50f15", "#08519c"),
+        (20, "#cb181d", "#2876b5"),
+        (10, "#e93a2d", "#3f8fc9"),
+        (5.5, "#f7634b", "#5b9fd0"),
+        (1, "#fcae91", "#9ecae1"),
+        (0.5, "#f4c9c5", "#c7ddf0"),
+    ):
+        if abs(margin_pct) >= threshold:
+            return republican if margin_pct > 0 else democratic
+    return "#f7f7f7"
 
 
 def snapshot(row: dict[str, Any]) -> dict[str, Any]:
@@ -30,15 +46,21 @@ def main() -> int:
     parser.add_argument("--report", type=Path, required=True)
     parser.add_argument("--write", action="store_true")
     parser.add_argument("--plans", nargs="+", default=[])
+    parser.add_argument(
+        "--replaces", type=Path,
+        help="Only revise live slices whose party counts match this earlier benchmark.",
+    )
     args = parser.parse_args()
     args.benchmark = args.benchmark.resolve()
     args.report = args.report.resolve()
 
     benchmark = json.loads(args.benchmark.read_text(encoding="utf-8"))
+    previous = json.loads(args.replaces.read_text(encoding="utf-8")) if args.replaces else None
     changes: list[dict[str, Any]] = []
     preserved: list[dict[str, str]] = []
     skipped_missing_files: list[str] = []
     skipped_protected_files: list[str] = []
+    skipped_other_allocations: list[str] = []
     changed_files: set[str] = set()
 
     for year, year_payload in sorted(benchmark["years"].items()):
@@ -56,6 +78,18 @@ def main() -> int:
                 payload = json.loads(raw_text)
                 meta = payload.get("meta") or {}
                 live = payload["general"]["results"]
+                if previous is not None:
+                    previous_results = (
+                        previous["years"].get(year, {}).get("plans", {})
+                        .get(plan_name, {}).get("results", {}).get(contest, {})
+                    )
+                    if live.keys() != previous_results.keys() or any(
+                        live[district].get(field) != previous_results[district].get(field)
+                        for district in live
+                        for field in VOTE_FIELDS
+                    ):
+                        skipped_other_allocations.append(path.relative_to(ROOT).as_posix())
+                        continue
                 protected_districts = [
                     district for district in districts
                     if district in live and exact_ncga_district(meta, district)
@@ -87,7 +121,7 @@ def main() -> int:
                     if args.write:
                         live[district].update(after)
                         competition = live[district].setdefault("competitiveness", {})
-                        competition["color"] = calculate_competitiveness(float(after["margin_pct"]))
+                        competition["color"] = atlas_margin_color(float(after["margin_pct"]))
                         file_changed = True
                 if args.write and file_changed:
                     meta = payload.setdefault("meta", {})
@@ -106,6 +140,7 @@ def main() -> int:
         "changed_files": sorted(changed_files), "preserved_exact_ncga_rows": len(preserved),
         "skipped_protected_files": sorted(set(skipped_protected_files)),
         "skipped_missing_files": sorted(set(skipped_missing_files)), "changes": changes,
+        "skipped_other_allocations": sorted(set(skipped_other_allocations)),
     }
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")

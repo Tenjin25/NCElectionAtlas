@@ -18,6 +18,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_ncsbe2024_house_benchmarks as base  # noqa: E402
 import build_ncsbe_mggg_senate_congress_benchmarks as modern  # noqa: E402
+from precinct_block_counties import districts_by_county, same_county_precinct_links  # noqa: E402
 
 modern.NCSBE_FILES[2026] = ROOT / "data/2026/20261103__nc__general__precinct.csv"
 
@@ -240,6 +241,7 @@ def main() -> int:
         reconciled, reconciliation = base.reconcile_to_official(precinct, official)
         block_precinct = modern.load_crosswalk(crosswalk_path, "precinct_id", "block_geoid20")
         block_precinct = use_2026_precinct_keys(block_precinct) if year == 2026 else add_stable_precinct_fallbacks(block_precinct)
+        cross_county_links = int((~same_county_precinct_links(block_precinct)).sum())
         plan_outputs: dict[str, Any] = {}
         for plan_name, (scope, live_dir, spec) in PLAN_TARGETS.items():
             plan = modern.load_assignment(spec)
@@ -248,6 +250,7 @@ def main() -> int:
             results, audit = base.project(
                 reconciled, weights, official, district_count=district_count,
                 contests=sorted(contest_map.values()),
+                county_districts=districts_by_county(plan),
             )
             plan_outputs[plan_name] = {"scope": scope, "live_dir": live_dir.relative_to(ROOT).as_posix(), "plan_id": spec.get("plan_id"), "audit": audit, "results": results}
             for contest, districts in sorted(results.items()):
@@ -265,6 +268,7 @@ def main() -> int:
             "source_files": [path.relative_to(ROOT).as_posix() for path in paths],
             "official_totals_source": modern.NCSBE_FILES[year].relative_to(ROOT).as_posix(),
             "crosswalk": modern.source_path_relative(crosswalk_path),
+            "cross_county_block_precinct_links_excluded": cross_county_links,
             "contests": sorted({contest for plan_output in plan_outputs.values() for contest in plan_output["results"]}),
             "reconciliation": reconciliation,
             "missing_sort_cell_fallbacks": missing_cell_fallbacks,
@@ -275,7 +279,7 @@ def main() -> int:
     payload = {
         "schema": "ncsbe_all_plans_precinct_sort_benchmarks.v1",
         "plans": sorted(PLAN_TARGETS),
-        "method": "Residential precinct-sort distributions reconciled by county/contest/party to official NCSBE totals; 2020 block VAP used for split precincts",
+        "method": "Official NCSBE county/contest/party totals assigned directly where a county lies in one district; split counties use reconciled residential precinct-sort distributions and same-county 2020 block VAP",
         "years": years,
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)

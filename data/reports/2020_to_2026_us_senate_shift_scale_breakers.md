@@ -38,7 +38,7 @@ District locations are plain-language descriptions derived from the official BEF
 | Area | Location | 2020 margin | 2026 margin | Shift |
 |---|---|---:|---:|---:|
 | CD-2 | northern Wake County | Cunningham +23.39 | Cooper +49.79 | D+26.40 |
-| CD-13 | Johnston, southern Wake, most of Harnett, and western Wayne | Cunningham +0.31 | Cooper +25.42 | D+25.11 |
+| CD-13 | Johnston, southern Wake, most of Harnett, and western Wayne | Cunningham +0.31 | Cooper +25.43 | D+25.12 |
 | CD-14 | most of Gaston and southern Mecklenburg | Cunningham +10.75 | Cooper +38.06 | D+27.31 |
 
 ## Congressional districts — 2024 lines

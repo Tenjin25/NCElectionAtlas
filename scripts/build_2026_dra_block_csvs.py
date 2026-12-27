@@ -35,6 +35,7 @@ from build_district_contests_from_batch_shatter import (  # noqa: E402
     load_precinct_overrides,
     load_sbe_precinct_code_map,
 )
+from precinct_block_counties import block_counties, same_county_precinct_links  # noqa: E402
 
 
 HOUSE_OFFICE_RE = re.compile(r"^NC HOUSE OF REPRESENTATIVES DISTRICT\s*0*\d+\s*$", re.I)
@@ -278,7 +279,7 @@ def allocate_to_blocks(
         ("O", "other_votes", "O"),
     ]:
         raw = joined[vote_column].to_numpy(float) * joined["block_weight"].to_numpy(float)
-        county = joined["precinct_id"].str.split(" - ").str[0]
+        county = block_counties(joined["GEOID20"])
         rounded = np.zeros(len(joined), dtype=np.int64)
         for (name, district), control in county_district_targets.items():
             idx = np.flatnonzero(((county == name) & (joined["district"] == district)).to_numpy())
@@ -353,12 +354,14 @@ def main() -> None:
     if unmatched_old:
         raise ValueError(f"2025 block precincts missing from 2026 key bridge: {unmatched_old}")
     crosswalk["precinct_id"] = crosswalk["precinct_id"].map(key_map)
+    same_county = same_county_precinct_links(crosswalk)
+    excluded_links = int((~same_county).sum())
+    crosswalk = crosswalk[same_county]
     vap["block_geoid20"] = vap["block_geoid20"].astype(str).str.zfill(15)
     vap["vap_count"] = pd.to_numeric(vap["vap_count"], errors="coerce").fillna(0.0).clip(lower=0.0)
 
-    # Start from the full Census block universe. Five zero-population/retired
-    # blocks are not present in the current OneMap precinct crosswalk, but DRA
-    # still needs their GEOID20 rows in order to accept a statewide import.
+    # DRA needs every Census block row, including blocks without a validated
+    # same-county precinct link.
     blocks = vap.merge(crosswalk, on="block_geoid20", how="left")
     blocks["precinct_id"] = blocks["precinct_id"].fillna("")
     overrides = build_precinct_overrides(src, crosswalk)
@@ -372,7 +375,8 @@ def main() -> None:
         "official_control": "data/2026/20261103__nc__general__precinct.csv",
         "source_checksums": "data/reports/ncsbe_2026_precinct_sort_sources.json",
         "source_coverage_audit": "data/reports/ncsbe_2026_precinct_sort_county_coverage.json",
-        "allocation": "Residential precinct sort reconciled to official candidate totals; 2025 block-to-2026 precinct key bridge, 2020 voting-age population, and county-district-party largest-remainder rounding",
+        "allocation": "Residential precinct sort reconciled to official candidate totals; same-county 2020 voting-age population weights and county-district-party largest-remainder rounding",
+        "cross_county_block_precinct_links_excluded": excluded_links,
         "precinct_key_bridge": args.precinct_key_bridge_csv.relative_to(ROOT).as_posix(),
         "precinct_bridge": args.precinct_bridge_csv.relative_to(ROOT).as_posix(),
         "files": [],

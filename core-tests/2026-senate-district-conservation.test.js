@@ -54,3 +54,85 @@ test('CD-01 and CD-03 conserve their combined Senate votes between plans', () =>
     );
   }
 });
+
+test('the 2026 statewide slices use exact county sums for whole-county legislative districts', () => {
+  const counties = new Map(readJson('data', 'census', 'tl_2020_37_county20.geojson').features
+    .filter(({ properties }) => properties.STATEFP20 === '37')
+    .map(({ properties }) => [properties.COUNTYFP20, properties.NAME20.toUpperCase()]));
+  const contests = [
+    'us_senate',
+    'nc_supreme_court_associate_justice_seat_01',
+    'nc_court_of_appeals_judge_seat_01',
+    'nc_court_of_appeals_judge_seat_02',
+    'nc_court_of_appeals_judge_seat_03',
+  ].map(contest => [contest, readJson('data', 'contests', `${contest}_2026.json`).county_totals]);
+
+  for (const year of [2022, 2024]) {
+    const directory = year === 2022 ? 'district_contests' : 'district_contests_2024_lines';
+    for (const scope of ['state_house', 'state_senate']) {
+      const assignments = fs.readFileSync(path.join(root, 'data', 'crosswalks', `block20_to_${year}_${scope}.csv`), 'utf8');
+      const byCounty = new Map();
+      for (const line of assignments.trimEnd().split(/\r?\n/).slice(1)) {
+        const [, county, code] = line.split(',', 3);
+        if (!byCounty.has(county)) byCounty.set(county, new Set());
+        byCounty.get(county).add(String(Number(code)));
+      }
+      const byDistrict = new Map();
+      for (const [county, districts] of byCounty) {
+        for (const district of districts) {
+          if (!byDistrict.has(district)) byDistrict.set(district, []);
+          byDistrict.get(district).push(county);
+        }
+      }
+      const wholeCountyDistricts = [...byDistrict].filter(([, members]) =>
+        members.every(county => byCounty.get(county).size === 1));
+      assert.equal(wholeCountyDistricts.length, scope === 'state_house' ? 13 : 14);
+      for (const [contest, totals] of contests) {
+        const { results } = readJson('data', directory, `${scope}_${contest}_2026.json`).general;
+        for (const [district, members] of wholeCountyDistricts) {
+          for (const bucket of buckets) {
+            const expected = members.reduce((sum, county) => sum + totals[counties.get(county)][bucket], 0);
+            assert.equal(results[district][bucket], expected, `${year} ${scope} ${district} ${contest} ${bucket}`);
+          }
+        }
+      }
+    }
+  }
+});
+
+test('DRA Senate block votes conserve the certified totals in each Census county', () => {
+  const byCounty = new Map();
+  const blocks = fs.readFileSync(path.join(root, 'data', 'dra', '2026', 'NC_2026_US_Senate_DRA_blocks.csv'), 'utf8');
+  for (const line of blocks.trimEnd().split(/\r?\n/).slice(1)) {
+    const [geoid, total, dem, rep] = line.split(',');
+    const county = geoid.slice(2, 5);
+    if (!byCounty.has(county)) byCounty.set(county, [0, 0, 0]);
+    const totals = byCounty.get(county);
+    totals[0] += Number(dem);
+    totals[1] += Number(rep);
+    totals[2] += Number(total) - Number(dem) - Number(rep);
+  }
+  for (const { properties } of readJson('data', 'census', 'tl_2020_37_county20.geojson').features) {
+    if (properties.STATEFP20 !== '37') continue;
+    const county = properties.NAME20.toUpperCase();
+    assert.deepEqual(byCounty.get(properties.COUNTYFP20), buckets.map(bucket => source.county_totals[county][bucket]), county);
+  }
+});
+
+test('the historical 2002 Senate slice on 2026 congressional lines conserves the full statewide vote', () => {
+  const current = readJson('data', 'district_contests_2026_lines', 'congressional_us_senate_2002.json').general.results;
+  const prior = readJson('data', 'district_contests_2024_lines', 'congressional_us_senate_2002.json').general.results;
+  const counties = Object.values(readJson('data', 'contests', 'us_senate_2002.json').county_totals);
+  for (const bucket of buckets) {
+    assert.equal(sumVotes(current, districtIds, bucket), counties.reduce((total, row) => total + row[bucket], 0));
+  }
+  for (const district of districtIds.filter(district => !changed.has(district))) {
+    assert.deepEqual(current[district], prior[district]);
+  }
+});
+
+test('corrected district rows retain the current atlas competitiveness palette', () => {
+  const house = readJson('data', 'district_contests_2024_lines', 'state_house_us_senate_2026.json').general.results;
+  assert.equal(house['5'].competitiveness.color, '#3f8fc9');
+  assert.equal(house['27'].competitiveness.color, '#08519c');
+});

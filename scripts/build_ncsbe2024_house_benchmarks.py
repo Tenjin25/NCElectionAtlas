@@ -12,6 +12,8 @@ from typing import Any
 
 import pandas as pd
 
+from precinct_block_counties import same_county_precinct_links
+
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_URL = (
@@ -175,6 +177,7 @@ def load_plan_weights(
     bridge = pd.concat([bridge, fallback], ignore_index=True).drop_duplicates(
         ["block", "precinct_id"]
     )
+    bridge = bridge[same_county_precinct_links(bridge.rename(columns={"block": "block_geoid20"}))]
 
     vap = pd.read_csv(
         ROOT / "data/census/block_vap_2020_nc.csv", dtype={"block_geoid20": str}
@@ -285,7 +288,18 @@ def project(
     *,
     district_count: int = 120,
     contests: list[str] | None = None,
+    county_districts: dict[str, set[str]] | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
+    whole_county_districts = {
+        county: next(iter(districts))
+        for county, districts in (county_districts or {}).items()
+        if len(districts) == 1
+    }
+    if county_districts is not None:
+        missing = set(official["county"]) - county_districts.keys()
+        if missing:
+            raise ValueError(f"Official return counties absent from the plan: {sorted(missing)}")
+        precinct = precinct[~precinct["county"].isin(whole_county_districts)]
     geographic, coverage = allocate_nongeographic(precinct, weights)
     # Some callers retain a derived county column on their weight table. The
     # reconciled vote row is authoritative for county identity; selecting only
@@ -329,10 +343,18 @@ def project(
                 if item_contest == contest and item_bucket == bucket
             )
             for county in county_keys:
-                values = {district: 0.0 for district in districts}
-                values.update(allocated_county_lookup.get((county, contest, bucket), {}))
                 official_county_total = official_county_lookup[(county, contest, bucket)]
-                county_rounded = largest_remainder(values, official_county_total)
+                if county in whole_county_districts:
+                    county_rounded = {whole_county_districts[county]: official_county_total}
+                else:
+                    allocated_votes = allocated_county_lookup.get((county, contest, bucket), {})
+                    eligible = county_districts[county] if county_districts is not None else districts
+                    if set(allocated_votes) - set(eligible):
+                        raise ValueError(f"Votes allocated outside {county} in {contest} ({bucket})")
+                    if not math.isclose(sum(allocated_votes.values()), official_county_total, abs_tol=1e-6):
+                        raise ValueError(f"Incomplete allocation for {county} in {contest} ({bucket})")
+                    values = {district: allocated_votes.get(district, 0.0) for district in eligible}
+                    county_rounded = largest_remainder(values, official_county_total)
                 for district, votes in county_rounded.items():
                     district_totals[district] += votes
                 county_totals_audit.append(
@@ -381,6 +403,7 @@ def project(
             )
     return results, {
         **coverage,
+        "whole_county_direct_districts": whole_county_districts,
         "county_totals": county_totals_audit,
         "statewide_totals": totals_audit,
     }

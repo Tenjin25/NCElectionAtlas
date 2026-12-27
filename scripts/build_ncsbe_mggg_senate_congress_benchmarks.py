@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_district_contests_from_batch_shatter as district_builder  # noqa: E402
+from precinct_block_counties import block_counties, same_county_precinct_links  # noqa: E402
 from shatter_precinct_votes_vap import load_crosswalk  # noqa: E402
 
 
@@ -127,6 +128,7 @@ def build_weights(block_precinct: pd.DataFrame, plan: pd.DataFrame, vap: pd.Data
     block_precinct = block_precinct.copy()
     block_precinct["block_geoid20"] = block_precinct["block_geoid20"].astype(str).str.strip().str.zfill(15)
     block_precinct["precinct_id"] = block_precinct["precinct_id"].astype(str).str.strip().str.upper()
+    block_precinct = block_precinct[same_county_precinct_links(block_precinct)]
     blocks = block_precinct.merge(vap, on="block_geoid20", how="left").merge(plan, on="block_geoid20", how="inner")
     blocks["vap_count"] = pd.to_numeric(blocks["vap_count"], errors="coerce").fillna(0.0)
     grouped = blocks.groupby(["precinct_id", "district"], as_index=False)["vap_count"].sum()
@@ -135,7 +137,7 @@ def build_weights(block_precinct: pd.DataFrame, plan: pd.DataFrame, vap: pd.Data
     grouped = grouped[grouped["share"] > 0][["precinct_id", "district", "share"]]
     grouped["county"] = grouped["precinct_id"].str.split(" - ", n=1).str[0].str.upper()
     county = blocks.copy()
-    county["county"] = county["precinct_id"].str.split(" - ", n=1).str[0].str.upper()
+    county["county"] = block_counties(county["block_geoid20"])
     county = county.groupby(["county", "district"], as_index=False)["vap_count"].sum()
     county_total = county.groupby("county")["vap_count"].transform("sum")
     county["share"] = (county["vap_count"] / county_total).where(county_total > 0, 0.0)
