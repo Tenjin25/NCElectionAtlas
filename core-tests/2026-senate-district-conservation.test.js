@@ -101,10 +101,23 @@ test('the 2026 statewide slices use exact county sums for whole-county legislati
 });
 
 test('DRA Senate block votes conserve the certified totals in each Census county', () => {
+  const { byCounty } = draVotesByCounty('NC_2026_US_Senate_DRA_blocks.csv');
+  for (const { properties } of readJson('data', 'census', 'tl_2020_37_county20.geojson').features) {
+    if (properties.STATEFP20 !== '37') continue;
+    const county = properties.NAME20.toUpperCase();
+    assert.deepEqual(byCounty.get(properties.COUNTYFP20), buckets.map(bucket => source.county_totals[county][bucket]), county);
+  }
+});
+
+function draVotesByCounty(filename) {
   const byCounty = new Map();
-  const blocks = fs.readFileSync(path.join(root, 'data', 'dra', '2026', 'NC_2026_US_Senate_DRA_blocks.csv'), 'utf8');
+  const geoidSet = new Set();
+  const blocks = fs.readFileSync(path.join(root, 'data', 'dra', '2026', filename), 'utf8');
   for (const line of blocks.trimEnd().split(/\r?\n/).slice(1)) {
     const [geoid, total, dem, rep] = line.split(',');
+    assert.match(geoid, /^37\d{13}$/);
+    assert.ok(!geoidSet.has(geoid), geoid);
+    geoidSet.add(geoid);
     const county = geoid.slice(2, 5);
     if (!byCounty.has(county)) byCounty.set(county, [0, 0, 0]);
     const totals = byCounty.get(county);
@@ -112,10 +125,41 @@ test('DRA Senate block votes conserve the certified totals in each Census county
     totals[1] += Number(rep);
     totals[2] += Number(total) - Number(dem) - Number(rep);
   }
-  for (const { properties } of readJson('data', 'census', 'tl_2020_37_county20.geojson').features) {
-    if (properties.STATEFP20 !== '37') continue;
-    const county = properties.NAME20.toUpperCase();
-    assert.deepEqual(byCounty.get(properties.COUNTYFP20), buckets.map(bucket => source.county_totals[county][bucket]), county);
+  return { byCounty, blocks: geoidSet.size };
+}
+
+test('all three 2026 amendment DRA files preserve certified For and Against votes in each county', () => {
+  const { files } = readJson('data', 'dra', '2026', 'manifest.json');
+  const amendments = files.filter(file => file.ballot_title);
+  assert.deepEqual(amendments.map(file => file.ballot_title).sort(), [
+    'CONSTITUTIONAL AMENDMENT - MAXIMUM INCOME TAX RATE OF 3.5%',
+    'CONSTITUTIONAL AMENDMENT - PROPERTY TAX LEVY LIMIT',
+    'CONSTITUTIONAL AMENDMENT - REQUIRE PHOTO ID FOR VOTING',
+  ]);
+  const counties = new Map(readJson('data', 'census', 'tl_2020_37_county20.geojson').features
+    .filter(({ properties }) => properties.STATEFP20 === '37')
+    .map(({ properties }) => [properties.NAME20.toUpperCase(), properties.COUNTYFP20]));
+  const certified = new Map(amendments.map(file => [file.ballot_title, new Map()]));
+  const results = fs.readFileSync(path.join(root, 'data', '2026', '20261103__nc__general__precinct.csv'), 'utf8');
+  for (const line of results.split(/\r?\n/)) {
+    if (!line.includes('CONSTITUTIONAL AMENDMENT - ')) continue;
+    const match = /^([^,]+),.*,(CONSTITUTIONAL AMENDMENT - [^,]+),,,(For|Against),(\d+)$/.exec(line);
+    assert.ok(match, line);
+    const [, county, title, choice, votes] = match;
+    const totals = certified.get(title);
+    const code = counties.get(county);
+    if (!totals.has(code)) totals.set(code, [0, 0, 0]);
+    totals.get(code)[choice === 'For' ? 0 : 1] += Number(votes);
+  }
+  for (const amendment of amendments) {
+    assert.deepEqual(amendment.ballot_columns, { D: 'For', R: 'Against' });
+    const { byCounty, blocks } = draVotesByCounty(amendment.file);
+    assert.equal(blocks, 236638);
+    assert.equal(byCounty.size, 100);
+    assert.deepEqual(byCounty, certified.get(amendment.ballot_title), amendment.file);
+    const [D, R, O] = [...byCounty.values()].reduce(
+      ([d, r, o], [yes, no, other]) => [d + yes, r + no, o + other], [0, 0, 0]);
+    assert.deepEqual(amendment.totals, { D, R, O, Tot: D + R });
   }
 });
 

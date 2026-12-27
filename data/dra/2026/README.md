@@ -11,7 +11,9 @@ GEOID20,Tot,D,R
 - `D` and `R` are Democratic and Republican votes.
 - Other votes are therefore `Tot - D - R`.
 
-The files cover U.S. Senate, U.S. House, NC State House, NC State Senate, NC Supreme Court Seat 1, and NC Court of Appeals Seats 1–3. Each file contains all 236,638 North Carolina blocks.
+The eleven files cover U.S. Senate, U.S. House, NC State House, NC State Senate, NC Supreme Court Seat 1, NC Court of Appeals Seats 1–3, and the three constitutional amendments. Each file contains all 236,638 North Carolina blocks.
+
+The amendment files cover the maximum income tax rate of 3.5%, the property tax levy limit, and the photo ID requirement for voting. In these files the DRA columns `D` and `R` contain **For** and **Against** votes, respectively. `Tot` is their sum. The manifest records each ballot title and column mapping.
 
 The geographic source is the [NCSBE 2026 residential precinct sort](https://dl.ncsbe.gov/?prefix=ENRS/2026_11_03/results_precinct_sort/). Each county, office, and candidate is reconciled to the regular precinct-results export posted November 30, 2026. Its U.S. Senate, NC Supreme Court Seat 1, and NC Court of Appeals Seats 1–3 candidate totals match the [certified results by contest](https://s3.amazonaws.com/dl.ncsbe.gov/State_Board_Meeting_Docs/2026-11-24/Canvass/State_Composite_Abstract_Report-Contest-redacted_NCH62_DA21_w.pdf). The House District 62 controls (Headen 21,426; Blust 21,157) match the [NCSBE results dashboard](https://er.ncsbe.gov/?county_id=41&election_dt=11%2F03%2F2026).
 

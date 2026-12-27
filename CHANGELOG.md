@@ -7,6 +7,7 @@
 - Excluded cross-county Census block links from precinct-sort and DRA weights. Counties contained in one district now contribute their official totals directly. The five 2026 statewide contests were rebuilt on all seven plans, correcting 155 whole-county results without changing any district winners.
 - Reapplied the corrected 2016, 2018 and 2020 precinct-sort projections where the published slice matched the earlier benchmark. All 970 whole-county discrepancies reproduced in those years now match the official controls. The revised 2024-lines HD-46 estimate for the 2016 Secretary of State race moved from D+5 votes to R+15 votes.
 - Rebuilt the eight 2026 DRA block files using the county encoded in each Census block. The published block sums match the official county and native district controls.
+- Added three 2026 DRA block files for the maximum income tax rate of 3.5%, property tax levy limit, and photo ID requirement amendments. The DRA format stores `For` in `D` and `Against` in `R`, with exact certified county totals for each choice.
 - Restored the full 2002 U.S. Senate vote on the 2026 congressional plan. The 12 districts with unchanged geography use their existing 2024-plan results. CD-01 and CD-03 use historical precinct estimates that reconcile the slice to the official statewide candidate totals.
 
 ## December 23, 2026

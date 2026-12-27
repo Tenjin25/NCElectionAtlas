@@ -35,12 +35,14 @@ from build_district_contests_from_batch_shatter import (  # noqa: E402
     load_precinct_overrides,
     load_sbe_precinct_code_map,
 )
+from build_2026_precinct_sort_reconciled_csv import AMENDMENT_PREFIX, AMENDMENT_TITLES  # noqa: E402
 from precinct_block_counties import block_counties, same_county_precinct_links  # noqa: E402
 
 
 HOUSE_OFFICE_RE = re.compile(r"^NC HOUSE OF REPRESENTATIVES DISTRICT\s*0*\d+\s*$", re.I)
 SENATE_OFFICE_RE = re.compile(r"^NC STATE SENATE DISTRICT\s*0*\d+\s*$", re.I)
 US_HOUSE_OFFICE_RE = re.compile(r"^US HOUSE OF REPRESENTATIVES DISTRICT\s*0*\d+", re.I)
+BALLOT_COLUMNS = {"D": "For", "R": "Against"}
 
 CONTESTS = [
     {
@@ -94,6 +96,16 @@ CONTESTS = [
         "office_regex": SENATE_OFFICE_RE,
         "district_map": "data/crosswalks/block20_to_2024_state_senate.csv",
     },
+    *(
+        {
+            "key": f"constitutional_amendment_{file_suffix.lower()}",
+            "label": f"Constitutional Amendment – {title}",
+            "filename": f"NC_2026_Amendment_{file_suffix}_DRA_blocks.csv",
+            "offices": [AMENDMENT_PREFIX + title.upper()],
+            "ballot_columns": BALLOT_COLUMNS,
+        }
+        for title, file_suffix in AMENDMENT_TITLES.items()
+    ),
 ]
 
 
@@ -338,6 +350,10 @@ def main() -> None:
     args.output_dir = args.output_dir.resolve()
 
     src = pd.read_csv(args.results_csv, dtype=str, low_memory=False)
+    ballot_titles = {AMENDMENT_PREFIX + title.upper() for title in AMENDMENT_TITLES}
+    missing_ballots = ballot_titles - set(src["office"])
+    if missing_ballots:
+        raise ValueError(f"Rebuild the reconciled precinct sort to include {sorted(missing_ballots)}")
     crosswalk = pd.read_csv(args.crosswalk_csv, dtype=str, low_memory=False)[
         ["block_geoid20", "precinct_id"]
     ].copy()
@@ -408,10 +424,24 @@ def main() -> None:
             ["GEOID20", "precinct_id", "district", "block_weight"]
         ]
         offices = contest_offices(src, spec)
-        precinct_votes = build_precinct_votes(src, offices, overrides)
+        contest_source = src
+        if "ballot_columns" in spec:
+            # DRA's fixed format has two named columns. Encode ballot choices
+            # as buckets without changing the party field in the source CSV.
+            contest_source = src[src["office"].isin(offices)].copy()
+            party_codes = {"D": "DEM", "R": "REP"}
+            choice_buckets = {
+                label.upper(): party_codes[column] for column, label in spec["ballot_columns"].items()
+            }
+            choices = contest_source["candidate"].str.strip().str.upper()
+            buckets = choices.map(choice_buckets)
+            if buckets.isna().any():
+                raise ValueError(f"Unexpected choices for {offices[0]}: {sorted(choices[buckets.isna()].unique())}")
+            contest_source["party"] = buckets
+        precinct_votes = build_precinct_votes(contest_source, offices, overrides)
         precinct_votes = bridge_unmatched_precincts(precinct_votes, block_basis, bridge)
-        targets = source_party_totals(src, offices)
-        county_district_targets = source_county_district_party_totals(src, offices)
+        targets = source_party_totals(contest_source, offices)
+        county_district_targets = source_county_district_party_totals(contest_source, offices)
         dra, sums = allocate_to_blocks(block_basis, precinct_votes, targets, county_district_targets)
         if sums != targets:
             raise ValueError(f"{spec['key']} total mismatch: expected {targets}, got {sums}")
@@ -425,6 +455,8 @@ def main() -> None:
                 "blocks": len(dra),
                 "offices": len(offices),
                 "totals": targets,
+                **({"ballot_title": offices[0], "ballot_columns": spec["ballot_columns"]}
+                   if "ballot_columns" in spec else {}),
             }
         )
         print(f"Wrote {output.relative_to(ROOT)} ({len(dra):,} blocks; {targets})")

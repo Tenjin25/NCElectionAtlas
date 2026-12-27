@@ -18,10 +18,17 @@ import pandas as pd
 
 
 ROOT = Path(__file__).resolve().parents[1]
+AMENDMENT_TITLES = {
+    "Maximum Income Tax Rate of 3.5%": "Income_Tax_Rate_Cap",
+    "Property Tax Levy Limit": "Property_Tax_Levy_Limit",
+    "Require Photo ID for Voting": "Photo_ID_for_Voting",
+}
+AMENDMENT_PREFIX = "CONSTITUTIONAL AMENDMENT - "
 STATEWIDE = {
     "US SENATE", "NC SUPREME COURT ASSOCIATE JUSTICE SEAT 01",
     "NC COURT OF APPEALS JUDGE SEAT 01", "NC COURT OF APPEALS JUDGE SEAT 02",
     "NC COURT OF APPEALS JUDGE SEAT 03",
+    *(AMENDMENT_PREFIX + title.upper() for title in AMENDMENT_TITLES),
 }
 DISTRICT = re.compile(r"^(?:US HOUSE OF REPRESENTATIVES|NC HOUSE OF REPRESENTATIVES|NC STATE SENATE) DISTRICT\s*0*\d+\s*$")
 KEYS = ["county", "office", "candidate", "party"]
