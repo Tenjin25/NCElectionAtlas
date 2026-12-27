@@ -1912,7 +1912,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <script src="./js/atlas-custom-region.js?v=2026-12-23-precinct-sort-v1"></script>
     <script src="./js/atlas-core.js?v=2026-12-23-precinct-sort-v1"></script>
     <script src="./js/atlas-data.js?v=2026-12-23-precinct-sort-v1"></script>
-    <script src="./js/atlas-display.js?v=2026-12-23-precinct-sort-v1"></script>
+    <script src="./js/atlas-display.js?v=2026-12-27-friendly-names-v1"></script>
     <script src="./js/atlas-election.js?v=2026-12-23-precinct-sort-v1"></script>
     <script src="./js/atlas-legend.js?v=2026-12-23-precinct-sort-v1"></script>
     <script src="./js/atlas-manifest.js?v=2026-12-23-precinct-sort-v1"></script>
@@ -1954,8 +1954,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Cache destroyer token for static data requests.
     // Bump this value when you want browsers/CDNs to fetch fresh files immediately.
-    const DATA_CACHE_BUSTER = '2026-12-27-precinct-county-v1';
-    const APP_BUILD_ID = '2026-12-23-precinct-sort-v1';
+    const DATA_CACHE_BUSTER = '2026-12-27-friendly-names-v1';
+    const APP_BUILD_ID = '2026-12-27-friendly-names-v1';
 
     function withCacheBuster(path) {
       return window.AtlasData.withCacheBuster(path, DATA_CACHE_BUSTER);
@@ -22576,7 +22576,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function normalizeFriendlyPrecinctName(rawName) {
-      const cleaned = toTitleCaseName(String(rawName || '').replace(/[_]+/g, ' ').replace(/\s+/g, ' ').trim());
+      const cleaned = window.AtlasDisplay.expandPrecinctNameAbbreviations(toTitleCaseName(String(rawName || '').replace(/[_]+/g, ' ').replace(/\s+/g, ' ').trim()));
       if (!cleaned) return '';
       const splitNameSegments = (value) => String(value || '')
         .split(/[\s\/-]+/)
@@ -22680,6 +22680,7 @@ document.addEventListener('DOMContentLoaded', function() {
       const perCounty = precinctFriendlyNameByCountyCode ? precinctFriendlyNameByCountyCode.get(countyNorm) : null;
       const rawName = perCounty ? (perCounty.get(code) || '') : '';
       if (!rawName) return '';
+      if (precinctFriendlyNamesFileLoaded && ['BEAUFORT', 'BUNCOMBE', 'CABARRUS', 'CUMBERLAND', 'DURHAM', 'FORSYTH', 'GUILFORD', 'MECKLENBURG', 'WAKE'].includes(countyNorm)) return rawName;
       const normalized = normalizeFriendlyPrecinctName(rawName);
       if (countyNorm === 'CRAVEN' && normalized.toUpperCase() === 'VAN EP') return 'Van-EP Vanceboro';
       if (countyNorm === 'DAVIE' && normalized.toUpperCase() === 'NORTH MOCKS CITY') return 'North Mocksville City';
@@ -22717,8 +22718,11 @@ document.addEventListener('DOMContentLoaded', function() {
       const canonicalCode = rawCode ? resolvePrecinctCanonicalCode(countyName, rawCode) : '';
       const friendly = rawCode ? getPrecinctFriendlyName(countyName, rawCode) : '';
       const friendlyLabel = friendly || '';
+      if (friendlyLabel && precinctFriendlyNamesFileLoaded && ['BEAUFORT', 'BUNCOMBE', 'CABARRUS', 'CUMBERLAND', 'DURHAM', 'FORSYTH', 'GUILFORD', 'MECKLENBURG', 'WAKE'].includes(normalizeCountyToken(countyName))) {
+        return friendlyLabel;
+      }
       // Preserve verified affiliations even when geometry has an older venue label.
-      if (friendlyLabel && /,\s*(?:PCA|PCUSA|EPC|OPC|ECO|Evangel Presbytery)\s*$/i.test(friendlyLabel)) return friendlyLabel;
+      if (friendlyLabel && /(?:,\s*|\()(?:PCA|PCUSA|EPC|OPC|ECO|ARP|ELCA|LCMS|LCMC|NALC|WELS|Evangel Presbytery)\)?\s*$/i.test(friendlyLabel)) return friendlyLabel;
 
       const full = String(fullName || '').replace(/\s+/g, ' ').trim();
       const fallbackFull = String(fallbackFullName || '').replace(/\s+/g, ' ').trim();

@@ -1,6 +1,7 @@
 /* eslint-disable no-console */
 const fs = require('fs');
 const path = require('path');
+const { expandPrecinctNameAbbreviations } = require('../js/atlas-display.js');
 
 function toTitleCaseName(raw) {
   const s = String(raw || '').trim().toLowerCase();
@@ -722,6 +723,572 @@ function applyManualOverrides(counties) {
     }
   }
 
+  // Cumberland County BOE precinct names, including the official split suffixes.
+  // https://libraryapp.cumberlandcountync.gov/departments/election-group/elections/resources/polling-sites/cumberland-county-precincts-and-polling-sites
+  Object.assign(counties.CUMBERLAND ||= {}, {
+    'AL51-1': 'Alderman 1',
+    'AL51-2': 'Alderman 2',
+    'AL51-3': 'Alderman 3',
+    'CL57-1': 'Cliffdale West 01',
+    'CL57-2': 'Cliffdale West 02',
+    CU02: 'Cumberland 02',
+    EO01: 'Eastover 01',
+    EO02: 'Eastover 02',
+    G10A: 'Stoney Point 02',
+    G10B: 'Hope Mills 04',
+    G10C: 'Stoney Point 01',
+    G11B: 'Manchester',
+    G1A: 'Cross Creek 02',
+    G1B: 'Judson - Vander',
+    G2A: 'Cross Creek 09',
+    'G2C-1': 'Cross Creek 23-1',
+    'G2E-1': 'West Area 01',
+    'G2E-2': 'West Area 02',
+    'G3A-1': "Pearce's Mill 02A",
+    'G3A-2C': "Pearce's Mill 02C",
+    G3B: 'Cross Creek 11',
+    G3C: "Pearce's Mill 03",
+    G4A: 'Cross Creek 30',
+    G4B: 'Cross Creek 20',
+    G4C: "Pearce's Mill 04",
+    'G5A-1': 'Auman 01',
+    'G5A-2': 'Auman 02',
+    'G5B-1': 'Cross Creek 28-1',
+    'G5B-2': 'Cross Creek 28-2',
+    G5C: 'Brentwood',
+    G6A: 'Stedman',
+    G6B: 'Beaver Dam',
+    G6C: 'Cedar Creek',
+    G7A: 'Black River',
+    G7B: 'Wade',
+    G8A: 'Cumberland 04',
+    G8B: 'Cumberland 01A',
+    G8C: 'Cumberland 03',
+    G8D: 'Hope Mills 01A',
+    'G9A-3': 'Hope Mills 03A',
+    'G9B-1': 'Hope Mills 02A',
+    'G9B-2': 'Hope Mills 02B',
+    MR02: 'Morganton Rd 02',
+    'SL78-3': 'Spring Lake 03'
+  });
+
+  // Beaufort County BOE polling-place list uses PS Jones Ward 3.
+  // https://beaufortncboe.org/sites/beaufortncboe.org/files/attachments/2025-11/2026%20Election%20Day%20Polling%20Places.pdf
+  counties.BEAUFORT.PSJW3 = 'PS Jones Ward 3';
+
+  // NCSBE November 3, 2026 Election Day polling places for code-only map labels.
+  // https://s3.amazonaws.com/dl.ncsbe.gov/ENRS/2026_11_03/polling_place_20261103.csv
+  // Mecklenburg .1 map codes use the matching PCT base in the state file.
+  Object.assign(counties.CABARRUS ||= {}, {
+    "01-02": "Flowes Store Volunteer Fire Station",
+    "01-04": "Hickory Ridge Middle School",
+    "01-07": "Harrisburg Elementary School",
+    "01-08": "Rocky River Elementary School",
+    "01-10": "Harrisburg Town Hall",
+    "01-11": "Providence Baptist Church",
+    "02-01": "Rock Hill AME Zion Church",
+    "02-02": "Furr Elementary School",
+    "02-03": "Jay M Robinson High School",
+    "02-06": "Winecoff Elementary School",
+    "02-08": "Odell Primary School",
+    "02-09": "Cox Mill Elementary School",
+    "02-10": "Weddington Hills Elementary School",
+    "03-00": "Gilwood Presbyterian Church",
+    "04-01": "Mt. Olivet Methodist Church",
+    "04-03": "New Hope Lutheran Church",
+    "04-08": "Northwest Cabarrus High School",
+    "04-09": "Covenant Presbyterian Church",
+    "04-11": "Kannapolis YMCA",
+    "04-12": "Second Presbyterian Church",
+    "04-13": "Cabarrus Shrine Club",
+    "05-00": "Concord Middle School",
+    "06-00": "Cross Of Christ Lutheran Church",
+    "07-00": "Bethlehem Church",
+    "08-00": "Mt. Pleasant High School",
+    "09-00": "Georgeville Fire Station",
+    "10-00": "Bethel Elementary School",
+    "11-01": "Kerr Memorial Baptist Church",
+    "11-02": "Center United Methodist Church",
+    "12-03": "All Saints Episcopal Church",
+    "12-04": "Concord High School",
+    "12-05": "Cabarrus Senior Center",
+    "12-08": "Hartsell Recreation Center",
+    "12-09": "Wolf Meadow Elementary School",
+    "12-11": "Epworth United Methodist Church",
+    "12-12": "Central Cabarrus High School",
+    "12-13": "1st Missionary Baptist Ch-Gateway Worship Center",
+    "12-14": "St. James Catholic Church"
+  });
+  Object.assign(counties.DURHAM ||= {}, {
+    "56": "St. Stephens Episcopal Church-Parish Hall",
+    "30-3": "East Regional Library",
+    "30-4": "Spring Valley Elementary School",
+    "33-1": "Bethesda Elementary School",
+    "33-2": "Lowe's Grove Baptist Church",
+    "35-4": "Lyons Farm Elementary School",
+    "35-5": "Zakat Foundation Of America Community Center",
+    "55-11": "Weaver Street Center",
+    "55-49": "NCCU - Turner Law Bldg"
+  });
+  Object.assign(counties.MECKLENBURG ||= {}, {
+    "100": "Good Shepherd Presbyterian Church",
+    "101": "Church Of Jesus Christ Latter Day Saints (101)",
+    "102": "Iglesia Pentecostal El Tabernaculo De La Uncion",
+    "103": "Cross And Crown Lutheran Church",
+    "104": "Devonshire Elementary School",
+    "105": "Newell Elementary School",
+    "106": "McClintock Middle School",
+    "108": "Hickory Grove Baptist Church",
+    "109": "Hawthorne Lane United Methodist Church",
+    "110": "Union Presbyterian Seminary",
+    "111": "Beverly Woods Elementary School",
+    "112": "Messiah Lutheran Church",
+    "113": "St. Francis United Methodist Church",
+    "114": "South Mecklenburg High School",
+    "115": "Truelife Fellowship Church",
+    "116": "Logan Chapel CME Church",
+    "117": "East Mecklenburg High School",
+    "118": "Providence High School",
+    "119": "Providence Road Church Of Christ",
+    "120": "Starmount Church",
+    "121": "William Davie Park",
+    "122": "Lake Wylie Elementary School",
+    "123": "Northridge Middle School",
+    "124": "Hickory Grove Elementary School",
+    "125": "Piney Grove Elementary School",
+    "126": "Governor's Village Stem Academy-Lower",
+    "127": "Hopewell Baptist Church",
+    "128": "Mallard Creek Elementary School",
+    "129": "Pineville Elementary School",
+    "130": "Cokesbury United Methodist Church",
+    "131": "Calvary Church",
+    "132": "Newell Presbyterian Church",
+    "133": "Huntersville United Methodist Church",
+    "134": "Bradley Middle School",
+    "135": "Winding Springs Elementary School",
+    "136": "Cpcc Levine Campus",
+    "137": "Polo Ridge Elementary",
+    "138": "Olympic High School",
+    "140": "Harrison United Methodist Church",
+    "141": "Formerly University City Regional Library",
+    "142": "Lake Norman Baptist Church",
+    "143": "Lake Forest Community Church",
+    "144": "St. Matthew Catholic Church",
+    "145": "Hickory Grove Baptist Church North Campus",
+    "146": "Turning Point Academy - Former Performance Learning Center",
+    "147": "Pace Academy At Ee Waddell",
+    "148": "Community House Middle School",
+    "149": "Joseph W Grier Academy",
+    "150": "Cooks Memorial Presbyterian Church",
+    "151": "Croft Community School",
+    "200": "Berryhill Baptist Church",
+    "201": "J H Gunn Elementary School",
+    "202": "Cornelius Town Hall",
+    "203": "Islamic Culture Center",
+    "205": "Reedy Creek Elementary School",
+    "206": "Davidson Town Hall",
+    "207": "Huntersville Elementary School",
+    "208": "Bethel Presbyterian Church",
+    "209": "Long Creek Elementary School",
+    "210": "McCrorey YMCA",
+    "211": "Hornets Nest Elementary School",
+    "212": "Stoney Creek Elementary School",
+    "213": "Statesville Road Elementary School",
+    "214": "University City United Methodist Church",
+    "215": "Matthews Community Center",
+    "216": "Crown Point School",
+    "217": "Christ Covenant Church",
+    "218": "Mt Harmony Baptist Church",
+    "219": "Mint Hill Town Hall",
+    "220": "Mint Hill Masonic Lodge #742",
+    "221": "Philadelphia Presbyterian Church",
+    "222": "Oakdale Elementary School",
+    "224": "Garden Memorial Presbyterian Church",
+    "225": "Belle Johnston Community Center",
+    "226": "McAlpine Elementary School",
+    "227": "McKee Road Elementary School",
+    "228": "Kennedy Middle School",
+    "229": "Christ The King Lutheran Church",
+    "230": "Berewick Recreation Center",
+    "231": "Pineville United Methodist Church",
+    "232": "South Mecklenburg Presbyterian Church",
+    "233": "Elizabeth Lane Elementary School",
+    "234": "Northeast Middle School",
+    "235": "Lebanon Road Elementary School",
+    "236": "Blair Road United Methodist Church Inc",
+    "237": "University Meadows Elementary School",
+    "239": "Mallard Creek Recreation Center",
+    "240": "Community In Christ Lutheran Church",
+    "241": "J M Alexander Middle School",
+    "242": "Jetton Park",
+    "243": "Steele Creek Presbyterian Church At Pleasant Hill",
+    "001": "Westminster Presbyterian Church",
+    "002": "St. John's Baptist Church",
+    "003": "Cochrane Collegiate Academy",
+    "004": "Gateway Baptist Church",
+    "005": "Third Presbyterian Church",
+    "006": "Amity Presbyterian Church",
+    "007": "Randolph Middle School",
+    "008": "Myers Park Traditional Elementary School",
+    "009": "Covenant Presbyterian Church",
+    "010": "Holy Trinity Greek Orthodox Cathedral",
+    "011": "Greater Mount Moriah Baptist Church",
+    "012": "Bruns Ave Elementary",
+    "013": "Carole Hoefener Center",
+    "014": "Hawthorne Academy",
+    "015": "Midwood Baptist Church",
+    "016": "East Stonewall AME Zion Church",
+    "017": "Billingsville Leadership Academy",
+    "018": "Eastover Elementary School",
+    "019": "Myers Park High School",
+    "020": "Avondale Presbyterian Church",
+    "021": "Sedgefield United Methodist Church",
+    "022": "Greater Galilee Baptist Church",
+    "023": "Bishop Spaugh Admin Center",
+    "024": "Bette Rae Thomas Recreation Center",
+    "025": "West Charlotte Recreation Center",
+    "026": "Ebenezer Baptist Church",
+    "027": "Highland Renaissance Academy",
+    "028": "Shamrock Gardens Ele School",
+    "029": "Merry Oaks Elementary School",
+    "030": "Highland Mill Montessori",
+    "031": "Charles H Parker Academic Center",
+    "032": "Christ Episcopal Church",
+    "033": "Eastway Middle School",
+    "034": "Oakhurst Steam Academy",
+    "035": "Naomi Drenan Recreation Center",
+    "036": "Providence Baptist Church",
+    "037": "Pinewood Elementary School",
+    "038": "Charlotte Presbyterian Church",
+    "039": "Southview Recreation Center",
+    "040": "Thomasboro Academy",
+    "041": "Hoskins Avenue Baptist Church",
+    "042": "Hidden Valley School",
+    "043": "Garinger High School",
+    "044": "The Church Of Jesus Christ Of Latter Day Saints",
+    "045": "Windsor Park Elementary School",
+    "046": "Wtvi Television Station",
+    "047": "Mint Museum Randolph",
+    "048": "Providence United Methodist Church",
+    "049": "St. Luke's Lutheran Church",
+    "050": "Tyvola Senior Center",
+    "051": "Salvation Army Club",
+    "052": "St. Mark's United Methodist Church",
+    "053": "Greater Fellowship Missionary Baptist Church",
+    "054": "Oaklawn Language Academy",
+    "055": "Lincoln Heights Montessori School",
+    "056": "Druid Hills Academy",
+    "057": "Sharon Presbyterian Church",
+    "058": "Starmount Academy Of Excellence",
+    "059": "Montclaire Elementary School",
+    "060": "Briarwood Elementary School",
+    "061": "Methodist Home Recreation Center",
+    "062": "Albemarle Road Elementary School",
+    "063": "Idlewild Elementary",
+    "064": "Ben Salem Presbyterian Church",
+    "065": "Sardis Presbyterian Church",
+    "066": "Rama Road Elementary School",
+    "067": "Lansdowne Elementary School",
+    "068": "St. Stephen United Methodist Church",
+    "069": "Olde Providence Elementary School",
+    "070": "Reformed Theological Seminary",
+    "071": "Sharon Elementary School",
+    "072": "Carmel Presbyterian Church",
+    "073": "Heathstead Community Center",
+    "074": "Alexander Graham Middle School",
+    "075": "South Park Christian Church",
+    "076": "Forest Hill Church",
+    "077": "Cpcc Harper Campus",
+    "078.1": "Charlotte Church Of Pentecost",
+    "079": "Tuckaseegee Elementary School",
+    "080": "Thrift Baptist Church",
+    "081": "Allenbrook Elementary School",
+    "082": "Greenville Memorial AME Zion Church",
+    "083": "Albemarle Road Middle School",
+    "084": "Lawrence Orr Elementary School",
+    "085": "Eri Event Center",
+    "086": "Carmel Middle School",
+    "087": "Pineville Church Of The Nazarene",
+    "088": "Living Saviour Lutheran Church",
+    "089": "Coulwood Stem Academy",
+    "090": "South Charlotte Middle School",
+    "091": "Providence Presbyterian Church",
+    "092": "Quail Hollow Presbyterian Church",
+    "093": "Church Of Jesus Christ Latter Day Saints (093)",
+    "094": "Albemarle Road Recreation Center",
+    "095": "Hickory Grove United Methodist Church",
+    "096": "Greylyn Business Park",
+    "097": "Sterling Elementary School",
+    "098": "Victory Christian Center",
+    "099": "Greenway Park Elementary School",
+    "107.1": "Rockwell AME Zion Church",
+    "139.1": "Hawk Ridge Elementary School",
+    "204.1": "Back Creek Presbyterian Church",
+    "223.1": "Mountain Island Church Of Christ",
+    "238.1": "David Cox Road Elementary School"
+  });
+  Object.assign(counties.WAKE ||= {}, {
+    "01-01": "Brooks Avenue Church Of Christ",
+    "01-02": "Unitarian Universalist Fellowship Of Raleigh",
+    "01-03": "St. Johns Baptist Church",
+    "01-04": "Oberlin Magnet Middle School",
+    "01-05": "White Memorial Presbyterian Church",
+    "01-06": "Oberlin Regional Library",
+    "01-07": "Bulla Youth Center At Edenton Street UMC",
+    "01-09": "Our Savior Lutheran Church",
+    "01-10": "Westminster Presbyterian Church",
+    "01-11": "Root Elementary School",
+    "01-12": "Emmanuel Baptist Church",
+    "01-13": "St. Matthew AME Church",
+    "01-14": "Open Table United Methodist Church",
+    "01-15": "Douglas Elementary School",
+    "01-16": "Glen Eden Pilot Park Comm Cntr",
+    "01-17": "St. Marks United Methodist Church",
+    "01-18": "Eastgate Park Community Center",
+    "01-19": "Poe Magnet Elementary School",
+    "01-20": "Roberts Park Community Center",
+    "01-21": "Carolina Pines Community Center",
+    "01-22": "Southeast Raleigh Magnet High School",
+    "01-23": "Pullen Community Center",
+    "01-25": "Walnut Terrace",
+    "01-26": "John Chavis Memorial Park Community Center",
+    "01-27": "Project Enlightenment",
+    "01-28": "Powell Elementary School",
+    "01-29": "Lacy Elementary School",
+    "01-30": "Brooks Museums Magnet Elementary School",
+    "01-31": "Method Community Center",
+    "01-32": "Thomas G Crowder Woodland Center",
+    "01-33": "Martin Gt Magnet Middle School",
+    "01-34": "Tarboro Road Community Center",
+    "01-35": "Carnage Middle School",
+    "01-36": "Kiwanis Park And Neighborhood Center",
+    "01-37": "Hudson Memorial Presbyterian Church",
+    "01-38": "Brentwood Park And Neighborhood Center",
+    "01-39": "Optimist Park Community Center",
+    "01-40": "Worthdale Community Center",
+    "01-41": "Combs Leadership Magnet Elementary School",
+    "01-42": "Millbrook Exchange Park Community Center",
+    "01-43": "St. Raphael Catholic Church",
+    "01-44": "Millbrook Elementary Magnet School",
+    "01-45": "The King's Chapel",
+    "01-46": "Green Road Park Community Center",
+    "01-47": "North Ridge Elementary School",
+    "01-48": "Western Boulevard Presbyterian Church",
+    "01-49": "All Sts Antiochian Orthodox Christian Church",
+    "01-50": "Macedonia New Life Church",
+    "01-51": "North Bend Clubhouse",
+    "02-01": "Baileywick Road Elementary School",
+    "02-02": "Pleasant Union Elementary School",
+    "02-03": "Faith Harvest Church",
+    "02-04": "Brassfield Elementary School",
+    "02-05": "Northern Wake Fire Department Station #3",
+    "02-06": "North Raleigh Church Of Christ",
+    "03-01": "Apex Friendship Middle School",
+    "03-02": "New Hill Community Center",
+    "04-01": "Cary Presbyterian Church",
+    "04-02": "Christ The King Lutheran Church",
+    "04-03": "Cary Fire Station # 9",
+    "04-04": "Cary Elementary School",
+    "04-05": "Reedy Creek Middle School",
+    "04-06": "Farmington Woods Elem School",
+    "04-07": "Fellowship Of Christ Presbyterian Church",
+    "04-08": "Cary First Christian Church",
+    "04-09": "Weatherstone Elementary School",
+    "04-10": "Laurel Park Elementary School",
+    "04-11": "Herbert C Young Community Center",
+    "04-12": "Adams Elementary School",
+    "04-13": "Devoted City Church",
+    "04-14": "Bethel Baptist Cary",
+    "04-15": "Good Shepherd United Church Of Christ",
+    "04-16": "Iglesia Cristiana De Cary",
+    "04-17": "Cary Fire Station #1",
+    "04-18": "Cary Academy",
+    "04-19": "Cary Senior Center",
+    "04-20": "Sha'Arei Shalom Congregation",
+    "04-21": "West Cary Middle School",
+    "05-01": "Morrisville Elementary School",
+    "05-03": "Chandelier Wedding And Event Venue",
+    "05-05": "Brier Creek Community Center",
+    "05-06": "Carpenter Elementary School",
+    "05-08": "Hindu Society Of North Carolina",
+    "05-09": "Cedar Fork Community Center",
+    "05-10": "Parkside Elementary School",
+    "06-04": "Hunt Community Center",
+    "06-05": "Holly Ridge Middle School",
+    "06-06": "Holly Springs Elementary School",
+    "06-07": "Triangle Community Church",
+    "06-08": "Holly Springs Cultural Center",
+    "06-10": "Holly Grove Elementary School",
+    "06-11": "Wake County Firearms Education And Training Center",
+    "06-12": "Oakview Elementary School",
+    "07-01": "St. Giles Presbyterian Church",
+    "07-02": "Jeffreys Grove Elementary School",
+    "07-03": "Sanderson High School",
+    "07-04": "Lynn Road Elementary School",
+    "07-05": "North Regional Library",
+    "07-06": "Lead Mine Elementary School",
+    "07-07": "Good Shepherd Lutheran Church",
+    "07-09": "Benson Memorial United Methodist Church",
+    "07-10": "Pilgrim Presbyterian Church",
+    "07-11": "Greystone Baptist Church",
+    "07-12": "Unity Of The Triangle",
+    "07-13": "Imago Dei Church",
+    "08-02": "Southbridge Fellowship",
+    "08-03": "Sycamore Creek Elementary",
+    "08-04": "Soapstone United Methodist Church",
+    "08-05": "North Raleigh Presbyterian Church",
+    "08-06": "Lake Lynn Community Center",
+    "08-07": "Wood Valley Swim And Racquet Club",
+    "08-08": "Durham Highway Fire Station #1",
+    "08-09": "Hilburn Drive Academy",
+    "08-10": "Leesville Road High School",
+    "08-11": "Long Lake Clubhouse",
+    "09-01": "Riley Hill Baptist Church",
+    "09-02": "Zebulon Community Center",
+    "09-03": "Wake County Eastern Regional Center",
+    "10-01": "East Wake High School",
+    "10-02": "Wendell Middle School",
+    "10-03": "Carver Elementary School",
+    "10-05": "Good Hope Baptist Church",
+    "10-06": "Lake Myra Elementary School",
+    "11-01": "Lincolnville AME Church",
+    "11-02": "St. Paul's Christian Church",
+    "12-02": "Fuquay Varina Community Center",
+    "12-04": "Willow Springs Elementary School",
+    "12-06": "Wake County Southern Regional Center",
+    "12-07": "Banks Road Elementary",
+    "12-08": "St. Augusta Missionary Baptist Church",
+    "12-09": "Fuquay-Varina High School",
+    "12-10": "West Lake Middle School",
+    "12-11": "Hilltop Needmore Town Park And Preserve",
+    "12-12": "Ballentine Elementary School",
+    "12-13": "South Lakes Elementary School",
+    "13-02": "Durant Road Middle School",
+    "13-05": "Rivertree Church",
+    "13-06": "Durant Road Elementary School",
+    "13-07": "Fox Road Boys & Girls Club",
+    "13-08": "Fox Road Elementary School",
+    "13-09": "Wildwood Forest Elementary School",
+    "13-10": "Bedford At Falls River Clubhouse",
+    "13-11": "The Greenway Club At Falls River",
+    "13-12": "Saint Matthew Baptist Church",
+    "13-13": "River Bend Middle School",
+    "14-01": "Olive Grove Baptist Church",
+    "14-02": "Stony Hill Baptist Church",
+    "15-01": "Juniper Level Missionary Baptist Church",
+    "15-02": "Vance Elementary",
+    "15-03": "Beech Bluff County Park",
+    "15-04": "Rand Road Elementary School",
+    "16-01": "Springfield Baptist Church",
+    "16-02": "Creech Road Elementary School",
+    "16-03": "Garner Advent Christian Church",
+    "16-04": "Aversboro Elementary School",
+    "16-05": "Smith Elementary School",
+    "16-06": "Southeast Regional Library",
+    "16-07": "Heather Hills Clubhouse",
+    "16-09": "South Garner High School",
+    "16-10": "Barwell Road Community Center",
+    "16-11": "East Garner Elementary School",
+    "17-01": "Wilburn Elementary",
+    "17-02": "Knightdale Elementary School",
+    "17-03": "New Hope Collaborative",
+    "17-05": "Beacon Baptist Church",
+    "17-06": "New Restoration Outreach Community Center",
+    "17-07": "Rogers Lane Elementary School",
+    "17-09": "Abundant Life Christian Center",
+    "17-10": "St. James United Methodist Church",
+    "17-11": "Trinity Presbyterian Church",
+    "17-12": "Hodge Road Elementary School",
+    "17-13": "Green Pines Baptist Church",
+    "17-15": "Knightdale High School",
+    "17-16": "East Regional Library",
+    "17-17": "Wake Chapel Church",
+    "18-01": "Centennial Campus Magnet Middle School",
+    "18-02": "Fairview Baptist Church",
+    "18-03": "Piney Plain Christian Church",
+    "18-04": "Yates Mill Elementary",
+    "18-05": "Oak Grove Elementary School",
+    "18-06": "Dillard Drive Elementary School",
+    "18-07": "Mid-Way Baptist Church",
+    "18-08": "South Hills Baptist Church",
+    "19-03": "Wake Forest Church Of God",
+    "19-05": "Wake Forest Presbyterian Church",
+    "19-07": "J B Flaherty Park Community Center",
+    "19-09": "New Bethel Baptist Church",
+    "19-11": "Wake Forest Community House",
+    "19-13": "Wakefield Middle School",
+    "19-14": "North Forest Pines Elementary School",
+    "19-15": "North Wake College And Career Academy",
+    "19-16": "Harris Creek Elementary School",
+    "19-17": "Wake Cross Roads Baptist Church",
+    "19-18": "Jones Dairy Elementary School",
+    "19-20": "Richland Creek Community Church",
+    "19-21": "Rolesville Middle School",
+    "19-22": "Northern Regional Center",
+    "19-23": "Heritage Middle School",
+    "19-24": "Hope Lutheran Church",
+    "19-25": "Sanford Creek Elementary School",
+    "20-01": "Lufkin Road Middle School",
+    "20-03": "John M Brown Community Center",
+    "20-04": "Davis Drive Middle School",
+    "20-05": "Penny Road Elementary School",
+    "20-06A": "Scotts Ridge Elementary School",
+    "20-06B": "Olive Chapel Elementary School",
+    "20-08": "Baucom Elementary School",
+    "20-09": "St. Andrew The Apostle Catholic Church",
+    "20-10": "Cary Fire Station #5",
+    "20-11": "Tmsa High School",
+    "20-12": "Green Level High School",
+    "20-15": "Alston Ridge Elementary School",
+    "20-17": "Highcroft Drive Elementary School",
+    "20-18": "Panther Creek High School",
+    "20-19": "Mills Park Elementary School",
+    "20-20": "White Oak Elementary School"
+  });
+
+  // Remaining map codes verified against NCSBE November 2026 polling-place data.
+  // Preserve community precinct names where the code already names the community.
+  Object.assign(counties.GUILFORD ||= {}, {
+    "G42A": "Faith Presbyterian Church (PCUSA)",
+    "G42B": "Friends Homes at Guilford"
+  });
+  Object.assign(counties.ORANGE ||= {}, {
+    "ENO": "Eno",
+    "UNC": "UNC Sonja Haynes Stone Center"
+  });
+  Object.assign(counties.SWAIN ||= {}, {
+    "ALARKA": "Alarka",
+    "ALMOND": "Almond"
+  });
+  Object.assign(counties.DARE ||= {}, {
+    "AVON": "Avon",
+    "DUCK": "Duck"
+  });
+  Object.assign(counties.MADISON ||= {}, {
+    "LAUREL": "Laurel",
+    "WALNUT": "Walnut"
+  });
+  Object.assign(counties.PERQUIMANS ||= {}, {
+    "BETHEL": "Bethel"
+  });
+  Object.assign(counties.MCDOWELL ||= {}, {
+    "NEBO": "Nebo"
+  });
+
+  // Institution names verified on their official sites.
+  // https://www.warren-wilson.edu/about/conferences-events/event-spaces/
+  Object.assign(counties.BUNCOMBE ||= {}, {
+    '66.1': 'Swannanoa 3 - Warren Wilson College - Kittredge Theatre'
+  });
+  // https://www.forsyth.cc/library/carver/
+  // https://www.wsfcs.k12.nc.us/page/wsfcs-contact-us/
+  Object.assign(counties.FORSYTH, {
+    '304': 'Forsyth Technical Community College Mazie Woodruff Center',
+    '604': 'Winston-Salem/Forsyth County Schools Administration Building'
+  });
+  // https://www.gtcc.edu/_files/about/GTCC_EconomicImpact_MainReport_1718.pdf
+  counties.GUILFORD.FR4 = 'GTCC Caesar Cone II Aviation Building';
+
   // County-specific polling sites verified against the congregations or their denominations.
   // Apply these after title casing to preserve PCA, EPC, and PCUSA exactly.
   const denominationOverrides = {
@@ -754,6 +1321,112 @@ function applyManualOverrides(counties) {
       '017B': 'Siler Presbyterian Church (EPC)'
     }
   };
+  // PCUSA congregations verified in the Charlotte presbytery and PCUSA directories.
+  // https://www.presbyofcharlotte.org/churches/
+  // https://pcusa.org/congregation/faith-church-greensboro-nc
+  // https://pcusa.org/congregation/wake-forest-church-wake-forest-nc
+  // ECO affiliations, including Second (Kannapolis), Bethel and Westminster (Charlotte).
+  // https://eco-pres.org/presbyteries/north-carolina-presbytery/
+  // https://bethellkn.org/about/
+  // EPC, PCA, OPC and ARP affiliations verified with the church or presbytery.
+  // https://carolinasepc.org/wp-content/uploads/2025/09/10th-PCC-Packet.pdf
+  // https://www.fellowshipofchrist.org/governance
+  // https://cdn.christcovenant.org/wp-content/uploads/2025/07/17135004/2025-0720-Weekly-Prayer-Guide-1.pdf
+  // https://www.sermonaudio.com/broadcasters/pilgrimopc/
+  // https://www.backcreekchurch.org/missions
+  Object.assign(denominationOverrides.CABARRUS ||= {}, {
+    "03-00": "Gilwood Presbyterian Church (PCUSA)",
+    "04-09": "Covenant Presbyterian Church (PCUSA)",
+    "04-12": "Second Presbyterian Church (ECO)"
+  });
+  Object.assign(denominationOverrides.MECKLENBURG ||= {}, {
+    "100": "Good Shepherd Presbyterian Church (PCUSA)",
+    "132": "Newell Presbyterian Church (PCUSA)",
+    "150": "Cooks Memorial Presbyterian Church (PCUSA)",
+    "208": "Bethel Presbyterian Church (ECO)",
+    "217": "Christ Covenant Church (PCA)",
+    "221": "Philadelphia Presbyterian Church (PCUSA)",
+    "224": "Garden Memorial Presbyterian Church (EPC)",
+    "232": "South Mecklenburg Presbyterian Church (PCUSA)",
+    "243": "Steele Creek Presbyterian Church At Pleasant Hill (PCUSA)",
+    "005": "Third Presbyterian Church (PCUSA)",
+    "006": "Amity Presbyterian Church (PCUSA)",
+    "009": "Covenant Presbyterian Church (PCUSA)",
+    "020": "Avondale Presbyterian Church (PCUSA)",
+    "057": "Sharon Presbyterian Church (PCUSA)",
+    "064": "Ben Salem Presbyterian Church (PCUSA)",
+    "065": "Sardis Presbyterian Church (PCUSA)",
+    "072": "Carmel Presbyterian Church (PCUSA)",
+    "091": "Providence Presbyterian Church (PCUSA)",
+    "092": "Quail Hollow Presbyterian Church (PCUSA)",
+    "001": "Westminster Presbyterian Church (ECO)",
+    "204.1": "Back Creek Presbyterian Church (ARP)"
+  });
+  Object.assign(denominationOverrides.WAKE ||= {}, {
+    "01-05": "White Memorial Presbyterian Church (PCUSA)",
+    "01-10": "Westminster Presbyterian Church (PCUSA)",
+    "01-37": "Hudson Memorial Presbyterian Church (PCUSA)",
+    "01-48": "Western Boulevard Presbyterian Church (PCUSA)",
+    "04-01": "Cary Presbyterian Church (PCUSA)",
+    "07-01": "St. Giles Presbyterian Church (PCUSA)",
+    "08-05": "North Raleigh Presbyterian Church (PCUSA)",
+    "17-11": "Trinity Presbyterian Church (PCUSA)",
+    "19-05": "Wake Forest Presbyterian Church (PCUSA)",
+    "04-07": "Fellowship of Christ Presbyterian Church (EPC)",
+    "07-10": "Pilgrim Presbyterian Church (OPC)"
+  });
+  Object.assign(denominationOverrides.GUILFORD ||= {}, {
+    "G42A": "Faith Presbyterian Church (PCUSA)"
+  });
+
+  // PCA Korean Southeastern Presbytery lists the church at 701 Scaleybark Road.
+  // https://www.pca-ksep.org/4436854924---churches.html
+  denominationOverrides.MECKLENBURG['038'] = 'Charlotte Presbyterian Church (PCA)';
+
+  // Lutheran affiliations verified with synod directories and church websites.
+  // ELCA roster identifies each congregation by city.
+  // https://nclutheran.org/wp-content/uploads/2025/01/2025-01-Jan_Congs-by-Conf.pdf
+  // https://thenalc.org/en-us/congregations/
+  // https://messiah-nc.org/
+  // https://lwmlcarolinas.org/eastern_zone
+  // https://www.hopelutheranwf.org/about
+  // https://www.lcmc.net/congregation/107464
+  // https://www.lcmc.net/congregation/105555
+  Object.assign(denominationOverrides.BUNCOMBE ||= {}, {
+    "03.1": "St. Marks Lutheran Church (ELCA)",
+    "54.2": "Lutheran Church Of The Nativity (ELCA)"
+  });
+  Object.assign(denominationOverrides.CABARRUS ||= {}, {
+    "04-03": "New Hope Lutheran Church (NALC)",
+    "06-00": "Cross Of Christ Lutheran Church (NALC)"
+  });
+  Object.assign(denominationOverrides.FORSYTH ||= {}, {
+    "135": "Shiloh Lutheran Church (ELCA)"
+  });
+  Object.assign(denominationOverrides.GUILFORD ||= {}, {
+    "G24": "Christ Lutheran Church (ELCA)",
+    "G33": "First Lutheran Church (ELCA)",
+    "G60": "Lutheran Church Of Our Father (ELCA)"
+  });
+  Object.assign(denominationOverrides.MECKLENBURG ||= {}, {
+    "103": "Cross And Crown Lutheran Church (ELCA)",
+    "112": "Messiah Lutheran Church (LCMS)",
+    "229": "Christ The King Lutheran Church (LCMC)",
+    "240": "Community In Christ Lutheran Church (ELCA)",
+    "049": "St. Luke's Lutheran Church (ELCA)",
+    "088": "Living Saviour Lutheran Church (ELCA)"
+  });
+  Object.assign(denominationOverrides.UNION ||= {}, {
+    "003": "St. Luke's Lutheran Church (NALC)",
+    "040": "Spirit Of Joy Lutheran Church (LCMC)"
+  });
+  Object.assign(denominationOverrides.WAKE ||= {}, {
+    "01-09": "Our Savior Lutheran Church (LCMS)",
+    "04-02": "Christ The King Lutheran Church (ELCA)",
+    "07-07": "Good Shepherd Lutheran Church (ELCA)",
+    "19-24": "Hope Lutheran Church (LCMS)"
+  });
+
   for (const [county, names] of Object.entries(denominationOverrides)) {
     if (!counties[county]) counties[county] = {};
     Object.assign(counties[county], names);
@@ -874,6 +1547,11 @@ function pruneToDisplayCodes(counties, displayCodesByCounty) {
 }
 
 function cleanCountySpecificLabels(counties) {
+  for (const labels of Object.values(counties)) {
+    for (const [code, name] of Object.entries(labels)) {
+      labels[code] = expandPrecinctNameAbbreviations(name);
+    }
+  }
   const davidson = counties?.DAVIDSON;
   if (!davidson || typeof davidson !== 'object') return counties;
   for (const [code, rawName] of Object.entries(davidson)) {

@@ -3,6 +3,29 @@
   if (typeof module === 'object' && module.exports) module.exports = api;
   if (root) root.AtlasDisplay = Object.freeze(api);
 }(typeof globalThis !== 'undefined' ? globalThis : this, function createAtlasDisplay() {
+  function expandPrecinctNameAbbreviations(value) {
+    const expansions = {
+      bldg: 'Building',
+      rec: 'Recreation',
+      ctr: 'Center',
+      cntr: 'Center',
+      comm: 'Community',
+      dept: 'Department',
+      elem: 'Elementary',
+      adm: 'Administration',
+      admin: 'Administration',
+      muni: 'Municipal',
+      gym: 'Gymnasium',
+      ave: 'Avenue',
+      rd: 'Road',
+      vfd: 'Volunteer Fire Department'
+    };
+    return String(value || '').replace(
+      /\b(bldg|rec|ctr|cntr|comm|dept|elem|adm|admin|muni|gym|ave|rd|vfd)\b\.?/gi,
+      abbreviation => expansions[abbreviation.replace(/\.$/, '').toLowerCase()]
+    );
+  }
+
   function roundForDisplay(value, digits = 2) {
     const n = Number(value || 0);
     if (!Number.isFinite(n)) return 0;
@@ -147,6 +170,7 @@
   }
 
   return {
+    expandPrecinctNameAbbreviations,
     roundPct2,
     roundForDisplay,
     toFixedForDisplay,
