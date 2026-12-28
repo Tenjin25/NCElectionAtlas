@@ -88,6 +88,21 @@ function formatDisplayName(raw) {
 // Only broaden heuristics when the same smash/pattern hits many counties.
 function applyManualOverrides(counties) {
   const overrides = {
+    // The 2026 geometry's enr_desc fields carry the full Yancey precinct names.
+    // Alias inference otherwise retains BUR/CAN/etc. from the structured codes.
+    YANCEY: {
+      '01 BUR': 'Burnsville',
+      '02 CAN': 'Cane River',
+      '03 EGY': 'Egypt',
+      '04 RAM': 'Ramseytown',
+      '05 GRE': 'Green Mountain',
+      '06 JAC': 'Jacks Creek',
+      '07 BRU': 'Brush Creek',
+      '08 CRA': 'Crabtree',
+      '09 SOU': 'South Toe',
+      '10 PEN': 'Pensacola',
+      '11 PRI': 'Prices Creek'
+    },
     ALLEGHANY: {
       '01': 'Cherry Lane',
       '03A': 'Gap Civil',
