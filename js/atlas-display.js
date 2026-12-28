@@ -28,7 +28,8 @@
     return String(value || '').replace(
       /\b(bldg|rec|ctr|cntr|comm|dept|elem|ele|apts|sat|umc|adm|admin|muni|gym|ave|rd|sts|vfd)\b\.?/gi,
       abbreviation => expansions[abbreviation.replace(/\.$/, '').toLowerCase()]
-    ).replace(/\b(Baptist|Moravian) Ch\b\.?/gi, '$1 Church');
+    ).replace(/\b(Baptist|Moravian) Ch\b\.?/gi, '$1 Church')
+      .replace(/\bStreet\b\.?/gi, 'St.');
   }
 
   function roundForDisplay(value, digits = 2) {

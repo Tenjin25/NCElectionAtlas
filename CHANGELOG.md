@@ -6,10 +6,14 @@
 
 ### Precinct Friendly Names
 
-- Completed friendly-name coverage for the current precinct map. Added polling-place names in Cabarrus, Durham, Mecklenburg, and Wake, and corrected labels in Beaufort, Cumberland, and the remaining counties with gaps.
-- Added verified Presbyterian and Lutheran affiliations, expanded shortened venue names, and let long precinct names wrap in the focus panel.
-- Removed repeated code fragments from all 11 Yancey precinct labels and standardized Iredell’s Davidson precinct suffixes, including `Davidson 1-A` and `Davidson 3-A`.
-- Updated the shared cache token to `2026-12-28-friendly-names-v1` for precinct data, the stylesheet, and local app modules.
+- Corrected 44 Cumberland labels using the county’s precinct list, including `Alderman 1`, `Cross Creek 28-2`, and `Pearce's Mill 02C`. Corrected Beaufort’s `PS Jones Ward 3` label.
+- Added 458 polling-place labels from the November 2026 state list across Wake (216), Mecklenburg (195), Cabarrus (38), and Durham (9). Added precinct codes to two Mecklenburg labels that share a venue name.
+- Filled the final 12 label gaps across Dare, Guilford, Madison, McDowell, Orange, Perquimans, and Swain. Every precinct in the current map now has a friendly name.
+- Added verified Presbyterian and Lutheran affiliations in parentheses. The 20 Lutheran labels include ELCA, LCMS, LCMC, and NALC. Charlotte Presbyterian Church in Mecklenburg precinct `038` carries the verified PCA affiliation.
+- Expanded venue abbreviations such as `Bldg`, `Rec`, `Ctr`, and `All Sts` to `Building`, `Recreation`, `Center`, and `All Saints`. Abbreviated `Street` to `St.` in six friendly names, including `Newlyn St. United Methodist Church`. Search accepts both street spellings.
+- Removed repeated code fragments from all 11 Yancey precinct labels, including `Bur Burnsville` and `Can Cane River`. Standardized Iredell’s Davidson suffixes, including `Davidson 1-A` and `Davidson 3-A`.
+- Allowed long precinct titles and trend captions to wrap in the focus panel. Verified the layout at desktop and mobile widths.
+- Updated the shared cache token to `2026-12-28-friendly-names-v2` for the data, stylesheet, and all 15 local app modules.
 
 ## December 27, 2026
 
