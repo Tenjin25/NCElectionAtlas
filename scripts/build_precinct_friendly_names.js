@@ -738,6 +738,15 @@ function applyManualOverrides(counties) {
     }
   }
 
+  // Use a consistent display format for Davidson precinct suffixes in Iredell.
+  Object.assign(counties.IREDELL, {
+    DV1A1A: 'Davidson 1-A',
+    'DV1B-1': 'Davidson 1-B',
+    'DV2A-1': 'Davidson 2-A',
+    'DV2B-1': 'Davidson 2-B',
+    DV3A: 'Davidson 3-A'
+  });
+
   // Cumberland County BOE precinct names, including the official split suffixes.
   // https://libraryapp.cumberlandcountync.gov/departments/election-group/elections/resources/polling-sites/cumberland-county-precincts-and-polling-sites
   Object.assign(counties.CUMBERLAND ||= {}, {

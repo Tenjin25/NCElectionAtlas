@@ -1,6 +1,15 @@
 # Change history
 
-**Last updated:** December 27, 2026
+**Last updated:** December 28, 2026
+
+## December 28, 2026
+
+### Precinct Friendly Names
+
+- Completed friendly-name coverage for the current precinct map. Added polling-place names in Cabarrus, Durham, Mecklenburg, and Wake, and corrected labels in Beaufort, Cumberland, and the remaining counties with gaps.
+- Added verified Presbyterian and Lutheran affiliations, expanded shortened venue names, and let long precinct names wrap in the focus panel.
+- Removed repeated code fragments from all 11 Yancey precinct labels and standardized Iredell’s Davidson precinct suffixes, including `Davidson 1-A` and `Davidson 3-A`.
+- Updated the shared cache token to `2026-12-28-friendly-names-v1` for precinct data, the stylesheet, and local app modules.
 
 ## December 27, 2026
 
