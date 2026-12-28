@@ -12,18 +12,23 @@
       comm: 'Community',
       dept: 'Department',
       elem: 'Elementary',
+      ele: 'Elementary',
+      apts: 'Apartments',
+      sat: 'Satellite',
+      umc: 'United Methodist Church',
       adm: 'Administration',
       admin: 'Administration',
       muni: 'Municipal',
       gym: 'Gymnasium',
       ave: 'Avenue',
       rd: 'Road',
+      sts: 'Saints',
       vfd: 'Volunteer Fire Department'
     };
     return String(value || '').replace(
-      /\b(bldg|rec|ctr|cntr|comm|dept|elem|adm|admin|muni|gym|ave|rd|vfd)\b\.?/gi,
+      /\b(bldg|rec|ctr|cntr|comm|dept|elem|ele|apts|sat|umc|adm|admin|muni|gym|ave|rd|sts|vfd)\b\.?/gi,
       abbreviation => expansions[abbreviation.replace(/\.$/, '').toLowerCase()]
-    );
+    ).replace(/\b(Baptist|Moravian) Ch\b\.?/gi, '$1 Church');
   }
 
   function roundForDisplay(value, digits = 2) {

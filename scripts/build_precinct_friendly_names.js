@@ -1275,6 +1275,14 @@ function applyManualOverrides(counties) {
     "NEBO": "Nebo"
   });
 
+  // Shortened names with meanings specific to these venues or precincts.
+  // https://www.newlynstreetumc.org/
+  counties.GUILFORD.G19 = 'Newlyn Street United Methodist Church';
+  // https://stokescountygis.com/server/rest/services/Baselayers/MapServer/layers
+  Object.assign(counties.STOKES ||= {}, { '140': 'Wilson Store' });
+  // https://martinms.wcpss.net/our-school/about-us
+  counties.WAKE['01-33'] = 'Martin Gifted and Talented Magnet Middle School';
+
   // Institution names verified on their official sites.
   // https://www.warren-wilson.edu/about/conferences-events/event-spaces/
   Object.assign(counties.BUNCOMBE ||= {}, {
